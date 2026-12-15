@@ -129,28 +129,6 @@ section[id],footer[id]{scroll-margin-top:1.5rem}
   border-color:var(--ink);
 }
 .hero .hero-primary:hover{background:var(--light);color:var(--ink)}
-.hero-highlights{
-  display:grid;
-  grid-template-columns:auto repeat(2,minmax(0,11rem));
-  max-width:100%;
-  margin-top:.5rem;
-}
-.hero-highlights div{
-  display:flex;
-  flex-direction:column-reverse;
-  justify-content:flex-end;
-  gap:.15rem;
-  padding-inline:clamp(.5rem,1.15vw,1.25rem);
-}
-.hero-highlights div:first-child{padding-inline-start:0}
-.hero-highlights div + div{border-inline-start:1px solid var(--line)}
-.hero-highlights dt{
-  color:var(--muted);
-  font-size:.78rem;
-  line-height:1.35;
-  max-width:17ch;
-}
-.hero-highlights dd{font:700 2rem/1.08 var(--display)}
 .hero-portrait{
   position:absolute;
   z-index:1;
@@ -188,6 +166,7 @@ section[id],footer[id]{scroll-margin-top:1.5rem}
 .projects{padding-block:clamp(3.75rem,7vw,6.4rem)}
 .section-heading{display:flex;gap:2rem;justify-content:space-between;align-items:end;border-bottom:1px solid var(--line);padding-bottom:1.4rem;margin-bottom:1.5rem}
 .section-heading h2,.about h2{font:400 clamp(2.55rem,5.8vw,5.25rem)/.93 var(--serif);letter-spacing:-.065em}
+.about h2{line-height:1.09;letter-spacing:-.045em;font-size:clamp(2.25rem,5vw,4.6rem)}
 .section-heading h2 em,.about h2 em{font-weight:400}
 .section-heading p{max-width:30ch;color:var(--muted)}
 .project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.1vw,2rem)}
@@ -212,7 +191,7 @@ section[id],footer[id]{scroll-margin-top:1.5rem}
 
 .about-background{background:var(--mist);border-top:1px solid var(--line)}
 .about-background,.contact{position:relative;isolation:isolate;overflow:hidden}
-.about-background::before,.contact::before{
+.contact::before{
   content:"";
   position:absolute;
   z-index:-1;
@@ -234,7 +213,7 @@ section[id],footer[id]{scroll-margin-top:1.5rem}
 .about .eyebrow{margin-bottom:1.15rem}
 .about-body p{font-size:clamp(1.05rem,1.45vw,1.3rem);max-width:45ch;margin-bottom:1rem}
 .skills{display:flex;gap:.5rem;flex-wrap:wrap;padding:0;margin:1.7rem 0 0;list-style:none}
-.skills li{padding:.35rem .7rem;border:1px solid #818996;font-size:.9rem}
+.skills li{padding:.4rem .75rem;background:var(--light);color:var(--ink);font-size:1rem;font-weight:500}
 .contact{background:var(--ink);color:var(--light)}
 .contact-main{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);padding-block:3.5rem}
 .contact h2{font:700 clamp(3.2rem,7vw,6rem)/.9 var(--display);text-transform:uppercase}
@@ -279,8 +258,6 @@ dialog h3{font-size:1rem;margin-bottom:.25rem}
   .hero-composition{grid-template-columns:minmax(0,1fr);gap:28px}
   .hero-copy{gap:24px}
   .hero-intro{max-width:100%;font-size:clamp(1rem,4.7cqw,1.2rem)}
-  .hero-highlights{margin-top:0}
-  .hero-highlights dd{font-size:1.7rem}
   .hero-portrait{
     position:relative;
     inset:auto;
