@@ -48,3 +48,32 @@ certificatesButton.addEventListener('click', () => {
 
 certificatesDialog.addEventListener('close', () => certificatesButton.focus());
 dialog.addEventListener('close', () => activeTrigger?.focus());
+
+const menuButton = document.querySelector('.menu-toggle');
+if (menuButton) {
+  const header = menuButton.closest('header');
+  const mobile = window.matchMedia('(max-width: 660px)');
+  const setMenu = open => menuButton.setAttribute('aria-expanded', String(open));
+  function syncMenu() {
+    menuButton.hidden = !mobile.matches;
+    setMenu(false);
+  }
+  syncMenu();
+  mobile.addEventListener('change', syncMenu);
+  menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+  header.addEventListener('click', event => {
+    if (event.target.closest('a')) setMenu(false);
+  });
+  document.addEventListener('click', event => {
+    if (!header.contains(event.target)) setMenu(false);
+  });
+  header.addEventListener('focusout', event => {
+    if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
+  });
+  header.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      setMenu(false);
+      menuButton.focus();
+    }
+  });
+}
