@@ -208,17 +208,17 @@ section[id],footer[id]{scroll-margin-top:1.5rem}
   grid-template-columns:minmax(0,1fr) minmax(0,1fr);
   gap:clamp(2rem,5vw,5rem);
   align-items:start;
-  padding-block:clamp(3.25rem,7vw,6rem);
+  --about-padding:clamp(3.25rem,7vw,6rem);
+  padding-block:var(--about-padding);
 }
-.about-heading{position:relative}
+.about-heading{display:flex;flex-direction:column;align-self:stretch}
 .about-heading::after{
   content:"";
-  position:absolute;
   pointer-events:none;
-  top:calc(100% + .5rem);
-  right:0;
+  flex:1 0 0;
+  align-self:flex-end;
   width:60vw;
-  height:clamp(10rem,17vw,21rem);
+  margin-block:.5rem calc(-1 * var(--about-padding) - 1px);
   background:url(assets/linhas.webp) center / cover no-repeat;
   mix-blend-mode:multiply;
   opacity:.29;
