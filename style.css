@@ -449,3 +449,64 @@ dialog.has-gallery{width:min(calc(100% - 2rem),55rem)}
 @media(min-width:641px){.social-carousel-five{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .case-gallery .post-caption{margin-top:.7rem;border-top:0;padding:.2rem 0}
 .post-caption p{max-width:66ch;margin:.6rem 0 0}
+
+/* Navegação, capa e leitura em telas pequenas */
+@media(max-width:660px){
+  .shell{width:calc(100% - 2 * clamp(1rem,5vw,1.75rem))}
+  .topbar{position:relative;z-index:4;flex-flow:row wrap;align-items:center;justify-content:space-between;padding:0;gap:0;min-height:4rem}
+  .brand{min-height:44px}
+  .menu-toggle:not([hidden]){display:flex;align-items:center;gap:.7rem;min-height:44px;background:none;border:0;padding:0 0 0 .75rem;font-weight:700;font-size:.95rem;color:var(--ink)}
+  .menu-toggle span{width:1.2rem;height:8px;border-block:2px solid currentColor}
+  .menu-toggle[aria-expanded=true] span{height:2px;border-bottom:0}
+  .topbar nav{width:100%;gap:0;flex-direction:column;align-items:stretch;padding-bottom:.6rem}
+  .menu-toggle:not([hidden])[aria-expanded=false]+nav{display:none}
+  .topbar nav a{display:flex;align-items:center;min-height:48px;border-top:1px solid var(--line);font-size:1rem}
+  .hero{--hero-top-gap:clamp(1.2rem,3.3svh,2rem);--hero-kicker-gap:1rem;--hero-title-size:min(39cqw,17svh);--hero-title-gap:1.25rem;--hero-end-gap:0px;min-height:calc(100svh - 4rem);display:flex;flex-direction:column}
+  .hero-composition{flex:1;gap:.75rem;grid-template-rows:auto 1fr}
+  .hero-copy{gap:1.1rem}
+  .hero-intro{font-size:clamp(1rem,4.5cqw,1.14rem);line-height:1.48}
+  .hero-portrait{align-self:end;width:min(76%,32svh,19rem)}
+  .hero-waves::before{width:100%;height:min(13svh,6rem)}
+  .button{min-height:48px;justify-content:center;font-size:.96rem}
+  .section-heading h2,.credentials h2,.about h2{font-size:clamp(2rem,10.5vw,3rem);line-height:1.04;letter-spacing:-.052em;text-wrap:balance}
+  .section-heading{padding-bottom:1rem}
+  .project{animation:none}
+  .project-grid{grid-template-columns:minmax(0,1fr);gap:2.4rem}
+  .project-info h3{font-size:clamp(1.7rem,8.2vw,2.2rem)}
+  .project-info .eyebrow,.experience-entry .eyebrow,.dialog-top .eyebrow{font-size:.76rem;letter-spacing:.065em}
+  .more-projects{padding-top:0}
+  .more-projects summary,.case-gallery summary{padding-block:.8rem;min-height:48px;width:100%}
+  .extra-project-link,.certificate-all .button{width:100%}
+  .about{gap:1.25rem}
+  .about-body p,.experience-entry li{font-size:1rem;line-height:1.6}
+  .experience-entry li+li{margin-top:.75rem}
+  .skills li{font-size:.9rem}
+  .tool-tile>span:last-child{font-size:.8rem;text-wrap:balance}
+  .credentials-grid{grid-template-columns:minmax(0,1fr)}
+  .certificate-name,.experience-entry h3{overflow-wrap:anywhere}
+  .contact-main{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  .contact-links div{display:block;padding:.65rem 0 0}
+  .contact-links dt{font-size:.84rem;color:#c4cad4}
+  .contact-links dd{text-align:left;color:var(--light)}
+  .contact-links a{display:flex;align-items:center;min-height:44px;width:100%;overflow-wrap:anywhere}
+  .footer-bar{flex-wrap:wrap;align-items:center;gap:.4rem;padding-block:1rem max(1rem,env(safe-area-inset-bottom))}
+  .footer-bar a{display:flex;align-items:center;min-height:44px}
+  #case-dialog,#certificates-dialog{width:calc(100% - 1rem);max-height:calc(100dvh - 2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));overscroll-behavior:contain;overflow-wrap:anywhere}
+  #case-dialog{padding:0 1rem 1.5rem}
+  #case-dialog .dialog-top{position:sticky;top:0;background:var(--paper);padding-block:.55rem;border-bottom:1px solid var(--line);z-index:2}
+  .close,.dialog-top form{flex:none}
+  dialog h2{font-size:clamp(2rem,9vw,2.65rem);line-height:1.06;margin-top:1rem}
+  .case-description{font-size:1.05rem}
+  .case-gallery details{padding-block:.15rem}
+  .event-gallery:not(.festup-grid),.social-carousel,.gallery-sequence{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;gap:.65rem;padding:.15rem 0 .7rem}
+  .event-gallery figure,.social-carousel a,.gallery-sequence a{scroll-snap-align:start}
+  .metrics-grid{grid-template-columns:1fr;gap:.55rem}
+  .metrics-grid>div{flex-direction:row-reverse;align-items:center;gap:1rem;justify-content:space-between}
+  .metrics-grid dd{font-size:1.8rem;white-space:nowrap}
+  .metrics-grid dt{text-align:right}
+}
+@media(max-width:370px){
+  .tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .certificate-featured{grid-template-columns:1fr}
+  .certificate-featured>li{min-height:auto}
+}
