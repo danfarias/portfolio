@@ -67,6 +67,8 @@ section[id],footer[id]{scroll-margin-top:1.5rem}
   right:0;
   width:23.5vw;
   height:92.3265306122%; /* 78% × 1160/980, mantendo a base no lugar */
+  -webkit-mask-image:linear-gradient(to bottom,transparent 2%,rgba(0,0,0,.08) 6%,rgba(0,0,0,.24) 15%,#000 30%);
+  mask-image:linear-gradient(to bottom,transparent 2%,rgba(0,0,0,.08) 6%,rgba(0,0,0,.24) 15%,#000 30%);
   background-image:url(assets/ondas-direita.svg?v=43);
 }
 @media (max-width:1500px){
