@@ -240,7 +240,7 @@ section[id],footer[id]{scroll-margin-top:1.5rem}
   }
 }
 .about .eyebrow{margin-bottom:1.15rem}
-.about-body p{font-size:clamp(1.05rem,1.45vw,1.3rem);max-width:45ch;margin-bottom:1rem}
+.about-body p{font-size:clamp(1rem,1.3vw,1.16rem);max-width:51ch;margin-bottom:1rem}
 .skills{display:flex;gap:.5rem;flex-wrap:wrap;padding:0;margin:1.7rem 0 0;list-style:none}
 .skills li{padding:.4rem .75rem;background:var(--light);color:var(--ink);font-size:1rem;font-weight:500}
 .contact{background:var(--ink);color:var(--light)}
@@ -333,7 +333,12 @@ dialog.has-gallery{width:min(calc(100% - 2rem),55rem)}
 }
 
 .case-link{margin-block:1rem}
-.emovere-grid{grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);align-items:start;gap:1.2rem 1rem}
+.emovere-grid{grid-template-columns:minmax(0,1.483fr) minmax(0,1fr);align-items:start;gap:1.25rem 1rem}
+.emovere-lessons{grid-template-columns:repeat(2,minmax(0,1fr))}
+.emovere-promo{grid-template-columns:minmax(0,1fr)}
+.emovere-grid + .emovere-grid{margin-top:1.35rem}
+.emovere-grid a{border-radius:.45rem;overflow:hidden;box-shadow:0 1px 2px #151e2d18,0 4px 12px #151e2d12}
+.emovere-grid figcaption{font-weight:700;padding-top:.15rem}
 @media(max-width:620px){.emovere-grid{grid-template-columns:1fr}}
 .emovere-grid figure{margin:0}
 .emovere-grid img{width:100%;height:auto}
