@@ -4,24 +4,45 @@ const certificatesButton = document.querySelector('#open-certificates');
 const caseFields = ['category', 'title', 'description', 'role'];
 let activeTrigger;
 
-document.querySelectorAll('[data-case]').forEach((button) => {
+// Import once into the active document so gallery images start loading immediately.
+const projects = new Map();
+const photoSlot = dialog.querySelector('#case-photos');
+const detailSlot = dialog.querySelector('#case-details');
+
+function prepareImage(image) {
+  if (typeof image.decode === 'function') image.decode().catch(() => {});
+}
+
+document.querySelectorAll('template[id]').forEach(template => {
+  const fragment = document.importNode(template.content, true);
+  const photos = fragment.querySelector('[data-photos]');
+  const details = fragment.querySelector('[data-details]');
+  const images = Array.from(fragment.querySelectorAll('img'));
+  const fields = caseFields.map(field => fragment.querySelector('[data-' + field + ']').textContent);
+  projects.set(template.id, {photos, details, images, fields});
+  images.forEach(prepareImage);
+});
+document.querySelectorAll('img').forEach(prepareImage);
+
+document.querySelectorAll('[data-case]').forEach(button => {
+  const project = projects.get(button.dataset.case);
+  if (!project) return;
+  const prioritize = () => {
+    for (const image of project.images) {
+      if (!image.complete) image.fetchPriority = 'high';
+    }
+  };
+  for (const event of ['pointerenter', 'focus', 'pointerdown']) {
+    button.addEventListener(event, prioritize, {once: true});
+  }
   button.addEventListener('click', () => {
-    const project = document.getElementById(button.dataset.case).content;
-
-    caseFields.forEach((field) => {
-      dialog.querySelector('#case-' + field).textContent =
-        project.querySelector('[data-' + field + ']').textContent;
+    const {photos, details, fields} = project;
+    caseFields.forEach((field, i) => {
+      dialog.querySelector('#case-' + field).textContent = fields[i];
     });
-
-    const photos = project.querySelector('[data-photos]');
-    const photoSlot = dialog.querySelector('#case-photos');
-    photoSlot.replaceChildren(...(photos ? [photos.cloneNode(true)] : []));
+    photoSlot.replaceChildren(...(photos ? [photos] : []));
     photoSlot.hidden = !photos;
-
-    dialog.querySelector('#case-details').replaceChildren(
-      project.querySelector('[data-details]').cloneNode(true)
-    );
-
+    detailSlot.replaceChildren(details);
     activeTrigger = button;
     dialog.classList.toggle('has-gallery', Boolean(dialog.querySelector('.case-gallery')));
     dialog.showModal();
