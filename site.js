@@ -336,7 +336,7 @@ document.querySelectorAll('a[aria-controls="pdf-dialog"]').forEach(link => {
     showCertificate(link);
   });
 });
-viewer.addEventListener('close', resetViewer);
+viewer.addEventListener('close', () => { if (!viewer.open) resetViewer(); });
 viewer.addEventListener('click', event => {
   if (event.target !== viewer) return;
   const r = viewer.getBoundingClientRect();
@@ -401,6 +401,7 @@ photoDialog.addEventListener('keydown', event => {
   }
 });
 photoDialog.addEventListener('close', () => {
+  if (photoDialog.open) return;
   photos = [];
   stage.replaceChildren();
 });
