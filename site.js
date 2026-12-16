@@ -225,6 +225,16 @@ function attachZoom(area) {
   plus.onclick = () => change(scale * 1.25);
   reset.onclick = clear;
 
+  const modal = area.closest('dialog');
+  window.addEventListener('keydown', event => {
+    if (!modal.open || event.altKey || event.isComposing || !(event.metaKey || event.ctrlKey)) return;
+    const increase = event.key === '+' || event.key === '=' || event.code === 'NumpadAdd';
+    const decrease = event.key === '-' || event.key === '−' || event.code === 'NumpadSubtract';
+    if (!increase && !decrease) return;
+    event.preventDefault();
+    (increase ? plus : minus).click();
+  }, {capture:true});
+
   area.addEventListener('wheel', event => {
     // Trackpad pinches arrive as Ctrl+wheel. Leave ordinary scrolling to the browser.
     if (!event.ctrlKey || !media().length) return;
