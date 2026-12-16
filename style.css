@@ -609,3 +609,16 @@ dialog img{transition:opacity 200ms ease}
 dialog img.loading{opacity:0;background-color:var(--mist)}
 dialog .gallery-grid a:has(img.loading),dialog .certificate-mark:has(img.loading){background-color:var(--mist)}
 @media(prefers-reduced-motion:reduce){dialog img{transition:none}}
+
+#pdf-dialog{width:min(72rem,96vw);max-height:94dvh;padding:0;overflow:hidden}
+#pdf-dialog[open]{display:flex;flex-direction:column}
+.pdf-header{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;border-bottom:1px solid var(--line)}
+.pdf-header h2{margin:0 auto 0 0;font:700 1rem/1.3 DM,sans-serif;letter-spacing:normal;overflow-wrap:anywhere}
+#pdf-zoom{padding-inline:.65rem}
+#pdf-pages{overflow:auto;overscroll-behavior:contain;background:var(--mist);padding:.6rem}
+#pdf-pages:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
+#pdf-pages canvas{display:block;width:100%;height:auto;margin:auto;max-width:var(--fit)}
+#pdf-pages canvas+canvas{margin-top:.6rem}
+#pdf-pages.enlarged canvas{width:max(160%,850px);max-width:none}
+#pdf-status:not(:empty){padding:1rem}
+@media(max-width:660px){.pdf-header{padding:.6rem;gap:.45rem}.pdf-header h2{font-size:.9rem}}

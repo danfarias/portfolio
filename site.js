@@ -168,3 +168,72 @@ if (menuButton) {
     }
   });
 }
+
+// Load the PDF renderer only when a certificate is requested.
+const viewer = document.querySelector('#pdf-dialog');
+const pages = document.querySelector('#pdf-pages');
+const statusText = document.querySelector('#pdf-status');
+const zoom = document.querySelector('#pdf-zoom');
+let currentPdf;
+
+function resetViewer() {
+  currentPdf?.task?.destroy().catch(() => {});
+  currentPdf = null;
+  pages.replaceChildren();
+  pages.classList.remove('enlarged');
+  zoom.textContent = 'Ampliar';
+  zoom.disabled = true;
+  statusText.textContent = '';
+}
+
+async function showCertificate(link) {
+  resetViewer();
+  const session = currentPdf = {};
+  const title = link.firstChild.textContent.trim();
+  viewer.querySelector('h2').textContent = title;
+  statusText.textContent = 'Abrindo certificado…';
+  viewer.showModal();
+  try {
+    const pdfjs = await import('./assets/pdfjs/pdf.min.mjs');
+    if (currentPdf !== session) return;
+    pdfjs.GlobalWorkerOptions.workerSrc = new URL('assets/pdfjs/pdf.worker.min.mjs', document.baseURI).href;
+    session.task = pdfjs.getDocument({url: link.href, isEvalSupported: false});
+    const pdf = await session.task.promise;
+    for (let number = 1; number <= pdf.numPages; number++) {
+      if (currentPdf !== session) return;
+      const page = await pdf.getPage(number);
+      if (currentPdf !== session) return;
+      const base = page.getViewport({scale:1});
+      const viewport = page.getViewport({scale:2200 / Math.max(base.width, base.height)});
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.ceil(viewport.width);
+      canvas.height = Math.ceil(viewport.height);
+      canvas.style.setProperty('--fit', (78 * base.width / base.height) + 'dvh');
+      canvas.setAttribute('role', 'img');
+      canvas.setAttribute('aria-label', title + ', página ' + number + ' de ' + pdf.numPages);
+      await page.render({canvasContext:canvas.getContext('2d'), viewport}).promise;
+      if (currentPdf !== session) return;
+      pages.append(canvas);
+      zoom.disabled = false;
+      statusText.textContent = '';
+    }
+  } catch {
+    if (currentPdf === session) statusText.textContent = 'Não foi possível exibir o certificado. Feche a janela e tente novamente.';
+  }
+}
+
+document.querySelectorAll('a[aria-controls="pdf-dialog"]').forEach(link => {
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    showCertificate(link);
+  });
+});
+zoom.addEventListener('click', () => {
+  zoom.textContent = pages.classList.toggle('enlarged') ? 'Ajustar' : 'Ampliar';
+});
+viewer.addEventListener('close', resetViewer);
+viewer.addEventListener('click', event => {
+  if (event.target !== viewer) return;
+  const r = viewer.getBoundingClientRect();
+  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) viewer.close();
+});
