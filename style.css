@@ -431,8 +431,6 @@ dialog.has-gallery{width:min(calc(100% - 2rem),55rem)}
   .topbar nav{flex-wrap:wrap;gap:.25rem .6rem}
 }
 
-.social-carousel{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:640px){.social-carousel{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .more-project-list article{display:flex;flex-direction:column;align-items:flex-start}
 .extra-project-description{color:var(--muted);margin-bottom:1rem}
@@ -446,7 +444,6 @@ dialog.has-gallery{width:min(calc(100% - 2rem),55rem)}
 .education-link,.certificate-name a{text-decoration:underline;text-underline-offset:.2em}
 .education-link{display:inline-block;margin-top:.45rem}
 
-@media(min-width:641px){.social-carousel-five{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .case-gallery .post-caption{margin-top:.7rem;border-top:0;padding:.2rem 0}
 .post-caption p{max-width:66ch;margin:.6rem 0 0}
 
@@ -498,8 +495,8 @@ dialog.has-gallery{width:min(calc(100% - 2rem),55rem)}
   dialog h2{font-size:clamp(2rem,9vw,2.65rem);line-height:1.06;margin-top:1rem}
   .case-description{font-size:1.05rem}
   .case-gallery details{padding-block:.15rem}
-  .event-gallery:not(.festup-grid),.social-carousel,.gallery-sequence{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;gap:.65rem;padding:.15rem 0 .7rem}
-  .event-gallery figure,.social-carousel a,.gallery-sequence a{scroll-snap-align:start}
+  .event-gallery:not(.festup-grid),.social-carousel,.pragma-carousel,.gallery-sequence{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;gap:.65rem;padding:.15rem 0 .7rem}
+  .event-gallery figure,.social-carousel a,.pragma-carousel a,.gallery-sequence a{scroll-snap-align:start}
   .metrics-grid{grid-template-columns:1fr;gap:.55rem}
   .metrics-grid>div{flex-direction:row-reverse;align-items:center;gap:1rem;justify-content:space-between}
   .metrics-grid dd{font-size:1.8rem;white-space:nowrap}
