@@ -450,7 +450,9 @@ dialog.has-gallery{width:min(calc(100% - 2rem),55rem)}
 .education-link{display:inline-block;margin-top:.45rem}
 
 .case-gallery .post-caption{margin-top:.7rem;border-top:0;padding:.2rem 0}
-.post-caption p{max-width:66ch;margin:.6rem 0 0}
+.post-caption summary{font-size:.875rem;gap:.5rem;min-height:44px;padding-block:.35rem}
+.post-caption summary::before{width:1.125rem;height:1.125rem;font-size:.95rem}
+.post-caption p{max-width:66ch;margin:.45rem 0 0;font-size:.875rem;line-height:1.55;color:var(--muted)}
 
 /* Navegação, capa e leitura em telas pequenas */
 @media(max-width:660px){
