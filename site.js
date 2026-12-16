@@ -64,7 +64,7 @@ dialog.addEventListener('close', () => activeTrigger?.focus());
 const menuButton = document.querySelector('.menu-toggle');
 if (menuButton) {
   const header = menuButton.closest('header');
-  const mobile = window.matchMedia('(max-width: 660px)');
+  const mobile = window.matchMedia('(max-width: 1050px)');
   const setMenu = open => menuButton.setAttribute('aria-expanded', String(open));
   function syncMenu() {
     menuButton.hidden = !mobile.matches;
