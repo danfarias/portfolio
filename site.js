@@ -125,7 +125,7 @@ certificatesButton.addEventListener('click', () => {
   certificatesDialog.scrollTop = 0;
 });
 
-[dialog, certificatesDialog].forEach((modal) => {
+[dialog, certificatesDialog, document.querySelector('#photo-dialog')].forEach((modal) => {
   modal.addEventListener('click', (event) => {
     if (event.target !== modal) return;
 
@@ -236,4 +236,76 @@ viewer.addEventListener('click', event => {
   if (event.target !== viewer) return;
   const r = viewer.getBoundingClientRect();
   if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) viewer.close();
+});
+
+// Group links by gallery so navigation stays within the chosen post or event.
+const photoDialog = document.querySelector('#photo-dialog');
+const stage = document.querySelector('#photo-stage');
+const photoZoom = document.querySelector('#photo-zoom');
+const photoSelector = 'a[aria-controls="photo-dialog"]';
+let photos = [];
+let photoIndex = 0;
+
+function setPhotoZoom(enlarged) {
+  stage.classList.toggle('enlarged', enlarged);
+  photoZoom.textContent = enlarged ? 'Ajustar' : 'Ampliar';
+  stage.scrollTo(0, 0);
+}
+
+function showPhoto(index) {
+  photoIndex = (index + photos.length) % photos.length;
+  const link = photos[photoIndex];
+  const preview = link.querySelector('img');
+  const img = new Image();
+  img.alt = link.getAttribute('aria-label') || preview.alt;
+  const message = document.createElement('p');
+  message.setAttribute('role', 'status');
+  message.textContent = 'Abrindo imagem…';
+  stage.replaceChildren(message);
+  setPhotoZoom(false);
+  photoZoom.disabled = true;
+  photoDialog.querySelector('.photo-controls').hidden = photos.length < 2;
+  document.querySelector('#photo-count').textContent = (photoIndex + 1) + ' de ' + photos.length;
+  img.onload = () => {
+    if (!stage.contains(message)) return;
+    img.style.setProperty('--native', img.naturalWidth + 'px');
+    stage.replaceChildren(img);
+    photoZoom.disabled = false;
+  };
+  img.onerror = () => {
+    if (img.src !== preview.src) img.src = preview.src;
+    else message.textContent = 'Não foi possível carregar a imagem.';
+  };
+  img.src = link.href;
+}
+
+document.addEventListener('click', event => {
+  const link = event.target.closest(photoSelector);
+  if (!link) return;
+  event.preventDefault();
+  const group = link.closest('.gallery-grid, .extra-project-photos');
+  photos = [...group.querySelectorAll(photoSelector)];
+  document.querySelector('#photo-title').textContent =
+    link.closest('article')?.querySelector('h3')?.textContent ||
+    document.querySelector('#case-title').textContent;
+  photoDialog.showModal();
+  showPhoto(photos.indexOf(link));
+});
+
+photoZoom.addEventListener('click', () => setPhotoZoom(!stage.classList.contains('enlarged')));
+stage.addEventListener('click', event => {
+  if (event.target.tagName === 'IMG') photoZoom.click();
+});
+document.querySelector('#photo-prev').addEventListener('click', () => showPhoto(photoIndex - 1));
+document.querySelector('#photo-next').addEventListener('click', () => showPhoto(photoIndex + 1));
+photoDialog.addEventListener('keydown', event => {
+  if (photos.length < 2 || stage.classList.contains('enlarged')) return;
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    showPhoto(photoIndex + (event.key === 'ArrowRight' ? 1 : -1));
+  }
+});
+photoDialog.addEventListener('close', () => {
+  photos = [];
+  stage.replaceChildren();
 });

@@ -446,9 +446,9 @@ dialog.has-gallery{width:min(calc(100% - 2rem),55rem)}
 
 .more-project-list article{display:flex;flex-direction:column;align-items:flex-start}
 .extra-project-description{color:var(--muted);margin-bottom:1rem}
-.extra-project-photos{width:100%;display:grid;gap:.35rem;margin-top:auto;margin-bottom:1rem}
-.extra-project-photos-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.extra-project-photos-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.extra-project-photos{width:100%;display:grid;margin-top:auto;margin-bottom:1rem;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.extra-project-photos a,.event-gallery a{box-shadow:var(--art-shadow)}
+.extra-project-photos img[src$="/workshop.webp"]{object-position:50% 32%}
 .extra-project-photos img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
 .extra-project-link.button{background:transparent;cursor:pointer}
 .extra-project-link.button:hover{background:var(--ink);color:var(--light)}
@@ -625,3 +625,17 @@ dialog .gallery-grid a:has(img.loading),dialog .certificate-mark:has(img.loading
 #pdf-pages.enlarged canvas{width:max(160%,850px);max-width:none}
 #pdf-status:not(:empty){padding:1rem}
 @media(max-width:660px){.pdf-header{padding:.6rem;gap:.45rem}.pdf-header h2{font-size:.9rem}}
+
+a[aria-controls="photo-dialog"]{cursor:zoom-in}
+#photo-dialog{padding:0;width:min(96vw,72rem);height:92dvh;max-height:calc(100dvh - 1rem);overflow:hidden}
+#photo-dialog[open]{display:flex;flex-direction:column}
+#photo-dialog::backdrop{background:#141e2fe0}
+#photo-stage{display:flex;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:var(--mist);padding:clamp(.65rem,2vw,1.4rem)}
+#photo-stage:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
+#photo-stage img{margin:auto;flex:none;width:auto;height:auto;max-width:100%;max-height:100%;box-shadow:var(--art-shadow);cursor:zoom-in}
+#photo-stage.enlarged img{max-width:none;max-height:none;width:max(155%,var(--native));cursor:zoom-out}
+#photo-stage p{margin:auto;text-align:center}
+.photo-controls{display:flex;align-items:center;justify-content:center;gap:1rem;padding:.55rem;border-top:1px solid var(--line)}
+.photo-controls[hidden]{display:none}
+#photo-count{min-width:4rem;text-align:center;font-size:.9rem}
+#photo-zoom{padding-inline:.75rem}
