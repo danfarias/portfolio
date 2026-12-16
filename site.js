@@ -4,38 +4,29 @@ const certificatesButton = document.querySelector('#open-certificates');
 const caseFields = ['category', 'title', 'description', 'role'];
 let activeTrigger;
 
-// Import once into the active document so gallery images start loading immediately.
+// Keep gallery images in inert templates until the visitor opens a project.
 const projects = new Map();
 const photoSlot = dialog.querySelector('#case-photos');
 const detailSlot = dialog.querySelector('#case-details');
 
-function prepareImage(image) {
-  if (typeof image.decode === 'function') image.decode().catch(() => {});
+function getProject(id) {
+  if (!projects.has(id)) {
+    const template = document.getElementById(id);
+    if (!template?.content) return;
+    const fragment = document.importNode(template.content, true);
+    projects.set(id, {
+      photos: fragment.querySelector('[data-photos]'),
+      details: fragment.querySelector('[data-details]'),
+      fields: caseFields.map(field => fragment.querySelector('[data-' + field + ']').textContent)
+    });
+  }
+  return projects.get(id);
 }
 
-document.querySelectorAll('template[id]').forEach(template => {
-  const fragment = document.importNode(template.content, true);
-  const photos = fragment.querySelector('[data-photos]');
-  const details = fragment.querySelector('[data-details]');
-  const images = Array.from(fragment.querySelectorAll('img'));
-  const fields = caseFields.map(field => fragment.querySelector('[data-' + field + ']').textContent);
-  projects.set(template.id, {photos, details, images, fields});
-  images.forEach(prepareImage);
-});
-document.querySelectorAll('img').forEach(prepareImage);
-
 document.querySelectorAll('[data-case]').forEach(button => {
-  const project = projects.get(button.dataset.case);
-  if (!project) return;
-  const prioritize = () => {
-    for (const image of project.images) {
-      if (!image.complete) image.fetchPriority = 'high';
-    }
-  };
-  for (const event of ['pointerenter', 'focus', 'pointerdown']) {
-    button.addEventListener(event, prioritize, {once: true});
-  }
   button.addEventListener('click', () => {
+    const project = getProject(button.dataset.case);
+    if (!project) return;
     const {photos, details, fields} = project;
     caseFields.forEach((field, i) => {
       dialog.querySelector('#case-' + field).textContent = fields[i];
