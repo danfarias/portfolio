@@ -556,6 +556,12 @@ dialog.has-gallery{width:min(calc(100% - 2rem),55rem)}
   overflow:visible;
   scroll-snap-type:none;
 }
+@media(min-width:661px){
+  .case-gallery details .gallery-grid:has(> a:nth-child(4):last-child){
+    grid-template-columns:repeat(2,minmax(0,calc((100% - 1.3rem) / 3)));
+    justify-content:center;
+  }
+}
 .post-shadow img{
   box-shadow:0 0 0 1px #151e2d14,0 3px 10px #151e2d26;
 }
