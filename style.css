@@ -128,6 +128,8 @@ section[id],footer[id]{scroll-margin-top:1.5rem}
   text-wrap:pretty;
 }
 .hero .hero-primary{
+  position:relative;
+  top:-8px;
   padding-inline:1.35rem;
   background:var(--ink);
   color:var(--light);
@@ -467,6 +469,7 @@ dialog.has-gallery{width:min(calc(100% - 2rem),55rem)}
   .hero{--hero-top-gap:clamp(1.2rem,3.3svh,2rem);--hero-kicker-gap:1rem;--hero-title-size:min(39cqw,17svh);--hero-title-gap:1.25rem;--hero-end-gap:0px;min-height:calc(100svh - 4rem);display:flex;flex-direction:column}
   .hero-composition{flex:1;gap:.75rem;grid-template-rows:auto 1fr}
   .hero-copy{gap:1.1rem}
+  .hero .hero-primary{top:-4px}
   .hero-intro{font-size:clamp(1rem,4.5cqw,1.14rem);line-height:1.48}
   .hero-portrait{align-self:end;width:min(76%,32svh,19rem)}
   .hero-waves::before{width:100%;height:min(13svh,6rem)}
