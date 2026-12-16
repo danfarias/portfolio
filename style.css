@@ -342,7 +342,7 @@ dialog.has-gallery{width:min(calc(100% - 2rem),55rem)}
 }
 
 .case-link{margin-block:1rem}
-.emovere-grid{grid-template-columns:minmax(0,1.026fr) minmax(0,1fr);align-items:start;gap:1.25rem 1rem}
+.emovere-grid{grid-template-columns:minmax(0,1.91fr) minmax(0,1fr);align-items:start;gap:1.25rem 1rem}
 /* Cada coluna acompanha a proporção da tela para alinhar as legendas. */
 .emovere-lessons{grid-template-columns:.666fr .652fr .688fr}
 .emovere-lessons img[src$="/conversas-640.webp"]{aspect-ratio:640/982;object-fit:cover;object-position:bottom}
@@ -652,4 +652,12 @@ a[aria-controls="photo-dialog"]{cursor:zoom-in}
   .pdf-header h2{grid-column:1/-1}
   .pdf-header form{justify-self:end}
   .zoom-tools{justify-self:start}
+}
+
+
+/* Keep the form centered in the same square at every zoom level. */
+.emovere-grid img[src$="/formulario.webp"],#photo-stage img[src$="/formulario.webp"]{
+  aspect-ratio:1;
+  object-fit:cover;
+  object-position:center;
 }

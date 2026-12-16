@@ -191,8 +191,8 @@ function attachZoom(area) {
     const width = area.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
     const height = area.clientHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom);
     for (const item of items) {
-      const w = item.naturalWidth || item.width;
       const h = item.naturalHeight || item.height;
+      const w = item.matches('img[src$="/formulario.webp"]') ? h : (item.naturalWidth || item.width);
       item.style.width = Math.min(width, height * w / h, w) * scale + 'px';
     }
   }
