@@ -594,3 +594,10 @@ details[open]>summary::before{content:"−"}
   .certificate-dialog-header h2{font-size:clamp(1.5rem,7vw,1.95rem)}
   .certificate-featured>li{overflow-wrap:anywhere}
 }
+
+.education-link{display:inline-flex;align-items:center;min-height:44px}
+:is(a,button,summary):focus-visible, .more-projects summary:focus-visible{
+  outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--light)
+}
+.contact :focus-visible{outline-color:var(--light);box-shadow:0 0 0 3px var(--ink)}
+#certificates-dialog a{scroll-margin-top:8rem}
