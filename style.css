@@ -66,9 +66,8 @@ section[id],footer[id]{scroll-margin-top:1.5rem}
 .hero-waves::after{
   right:0;
   width:23.5vw;
-  height:78%;
-  mask-image:linear-gradient(to bottom,transparent,#000 16%);
-  background-image:url(assets/ondas-direita.svg);
+  height:92.3265306122%; /* 78% × 1160/980, mantendo a base no lugar */
+  background-image:url(assets/ondas-direita.svg?v=43);
 }
 @media (max-width:1500px){
   .hero-waves::before{width:44vw;aspect-ratio:auto;height:96px}
