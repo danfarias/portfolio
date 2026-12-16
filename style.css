@@ -341,7 +341,9 @@ dialog.has-gallery{width:min(calc(100% - 2rem),55rem)}
 
 .case-link{margin-block:1rem}
 .emovere-grid{grid-template-columns:minmax(0,1.483fr) minmax(0,1fr);align-items:start;gap:1.25rem 1rem}
-.emovere-lessons{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Cada coluna acompanha a proporção da tela para alinhar as legendas. */
+.emovere-lessons{grid-template-columns:.666fr .652fr .688fr}
+.emovere-lessons img[src$="/conversas-640.webp"]{aspect-ratio:640/982;object-fit:cover;object-position:bottom}
 .emovere-promo{grid-template-columns:minmax(0,1fr)}
 .emovere-grid + .emovere-grid{margin-top:1.35rem}
 .emovere-grid a{overflow:hidden;box-shadow:var(--art-shadow)}
