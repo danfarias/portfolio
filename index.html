@@ -26,8 +26,8 @@
   <link rel="icon" href="assets/df.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/barlow.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=55">
-  <script src="site.js?v=44" defer></script>
+  <link rel="stylesheet" href="style.css?v=56">
+  <script src="site.js?v=45" defer></script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -358,7 +358,11 @@
   <dialog id="photo-dialog" aria-labelledby="photo-title">
     <header class="pdf-header">
       <h2 id="photo-title">Imagem</h2>
-      <button type="button" class="button" id="photo-zoom" aria-controls="photo-stage">Ampliar</button>
+      <div class="zoom-tools" role="group" aria-label="Zoom">
+        <button type="button" aria-label="Diminuir zoom">−</button>
+        <button type="button" title="Voltar ao tamanho inicial" aria-label="Restaurar zoom">100%</button>
+        <button type="button" aria-label="Aumentar zoom">+</button>
+      </div>
       <form method="dialog"><button class="close" aria-label="Fechar imagem" autofocus>×</button></form>
     </header>
     <div id="photo-stage" tabindex="0" role="region" aria-label="Imagem ampliada"></div>
@@ -372,7 +376,11 @@
   <dialog id="pdf-dialog" aria-labelledby="pdf-title">
     <header class="pdf-header">
       <h2 id="pdf-title">Certificado</h2>
-      <button type="button" class="button" id="pdf-zoom" aria-controls="pdf-pages">Ampliar</button>
+      <div class="zoom-tools" role="group" aria-label="Zoom">
+        <button type="button" aria-label="Diminuir zoom">−</button>
+        <button type="button" title="Voltar ao tamanho inicial" aria-label="Restaurar zoom">100%</button>
+        <button type="button" aria-label="Aumentar zoom">+</button>
+      </div>
       <form method="dialog"><button class="close" aria-label="Fechar certificado" autofocus>×</button></form>
     </header>
     <div id="pdf-pages" tabindex="0" role="region" aria-label="Páginas do certificado"></div>

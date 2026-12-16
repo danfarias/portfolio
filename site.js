@@ -169,20 +169,129 @@ if (menuButton) {
   });
 }
 
+// Keep the point under the cursor or between the fingers fixed while scaling.
+function attachZoom(area) {
+  const toolbar = area.closest('dialog').querySelector('.zoom-tools');
+  const [minus, reset, plus] = toolbar.querySelectorAll('button');
+  const pointers = new Map();
+  let scale = 1;
+  let safariScale = 1;
+  let lastTap;
+  let tap;
+  const media = () => [...area.querySelectorAll('canvas,img')];
+
+  function update() {
+    const items = media();
+    reset.textContent = Math.round(scale * 100) + '%';
+    minus.disabled = !items.length || scale <= 1;
+    plus.disabled = !items.length || scale >= 6;
+    reset.disabled = !items.length;
+    area.classList.toggle('enlarged', scale > 1);
+    const css = getComputedStyle(area);
+    const width = area.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
+    const height = area.clientHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom);
+    for (const item of items) {
+      const w = item.naturalWidth || item.width;
+      const h = item.naturalHeight || item.height;
+      item.style.width = Math.min(width, height * w / h, w) * scale + 'px';
+    }
+  }
+
+  function change(value, point, previous = point) {
+    const items = media();
+    if (!items.length) return;
+    const bounds = area.getBoundingClientRect();
+    const middle = {x:bounds.left + bounds.width / 2, y:bounds.top + bounds.height / 2};
+    const from = previous || middle;
+    const to = point || middle;
+    const item = items.find(el => el.getBoundingClientRect().bottom >= from.y) || items.at(-1);
+    const rect = item.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const x = Math.max(0, Math.min(1, (from.x - rect.left) / rect.width));
+    const y = Math.max(0, Math.min(1, (from.y - rect.top) / rect.height));
+    scale = Math.max(1, Math.min(6, value));
+    update();
+    const next = item.getBoundingClientRect();
+    area.scrollBy(next.left + x * next.width - to.x, next.top + y * next.height - to.y);
+  }
+  function clear() {
+    pointers.clear();
+    tap = lastTap = null;
+    scale = 1;
+    update();
+    area.scrollTo(0,0);
+  }
+  minus.onclick = () => change(scale / 1.25);
+  plus.onclick = () => change(scale * 1.25);
+  reset.onclick = clear;
+
+  area.addEventListener('wheel', event => {
+    if (!media().length) return;
+    event.preventDefault();
+    const delta = event.deltaY * (event.deltaMode === 1 ? 16 : 1);
+    const speed = event.ctrlKey ? .01 : .002;
+    change(scale * Math.exp(-Math.max(-.45, Math.min(.45, delta * speed))), event);
+  }, {passive:false});
+
+  // Safari sends gesture events for trackpad pinches.
+  area.addEventListener('gesturestart', e => { e.preventDefault(); safariScale = scale; });
+  area.addEventListener('gesturechange', e => {
+    e.preventDefault();
+    if (pointers.size < 2) change(safariScale * e.scale, {x:e.clientX, y:e.clientY});
+  });
+
+  function pinch() {
+    const [a,b] = pointers.values();
+    return {x:(a.x+b.x)/2, y:(a.y+b.y)/2, distance:Math.hypot(a.x-b.x,a.y-b.y)};
+  }
+  area.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || !media().length) return;
+    area.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, e);
+    tap = pointers.size === 1 ? e : null;
+    if (!tap) lastTap = null;
+  });
+  area.addEventListener('pointermove', e => {
+    const old = pointers.get(e.pointerId);
+    if (!old) return;
+    const before = pointers.size === 2 && pinch();
+    pointers.set(e.pointerId, e);
+    if (tap && Math.hypot(tap.x-e.x,tap.y-e.y)>5) tap = null;
+    if (before && before.distance) {
+      const after = pinch();
+      change(scale * after.distance / before.distance, after, before);
+    } else if (pointers.size === 1) {
+      area.scrollBy(old.x-e.x, old.y-e.y);
+    }
+  });
+  area.addEventListener('pointerup', e => {
+    pointers.delete(e.pointerId);
+    if (tap && e.timeStamp-tap.timeStamp < 350) {
+      if (lastTap && e.timeStamp-lastTap.timeStamp < 330 && Math.hypot(lastTap.x-e.x,lastTap.y-e.y)<28) {
+        if (scale > 1) clear();
+        else change(2.5,e);
+        lastTap = null;
+      } else lastTap = e;
+    }
+    tap = null;
+  });
+  area.addEventListener('lostpointercapture', e => pointers.delete(e.pointerId));
+  new ResizeObserver(update).observe(area);
+  return {clear, update};
+}
+
 // Load the PDF renderer only when a certificate is requested.
 const viewer = document.querySelector('#pdf-dialog');
 const pages = document.querySelector('#pdf-pages');
 const statusText = document.querySelector('#pdf-status');
-const zoom = document.querySelector('#pdf-zoom');
+const pdfZoom = attachZoom(pages);
 let currentPdf;
 
 function resetViewer() {
   currentPdf?.task?.destroy().catch(() => {});
   currentPdf = null;
   pages.replaceChildren();
-  pages.classList.remove('enlarged');
-  zoom.textContent = 'Ampliar';
-  zoom.disabled = true;
+  pdfZoom.clear();
   statusText.textContent = '';
 }
 
@@ -208,14 +317,13 @@ async function showCertificate(link) {
       const canvas = document.createElement('canvas');
       canvas.width = Math.ceil(viewport.width);
       canvas.height = Math.ceil(viewport.height);
-      canvas.style.setProperty('--fit', (78 * base.width / base.height) + 'dvh');
       canvas.setAttribute('role', 'img');
       canvas.setAttribute('aria-label', title + ', página ' + number + ' de ' + pdf.numPages);
       await page.render({canvasContext:canvas.getContext('2d'), viewport}).promise;
       if (currentPdf !== session) return;
       pages.append(canvas);
-      zoom.disabled = false;
       statusText.textContent = '';
+      pdfZoom.update();
     }
   } catch {
     if (currentPdf === session) statusText.textContent = 'Não foi possível exibir o certificado. Feche a janela e tente novamente.';
@@ -228,9 +336,6 @@ document.querySelectorAll('a[aria-controls="pdf-dialog"]').forEach(link => {
     showCertificate(link);
   });
 });
-zoom.addEventListener('click', () => {
-  zoom.textContent = pages.classList.toggle('enlarged') ? 'Ajustar' : 'Ampliar';
-});
 viewer.addEventListener('close', resetViewer);
 viewer.addEventListener('click', event => {
   if (event.target !== viewer) return;
@@ -241,16 +346,11 @@ viewer.addEventListener('click', event => {
 // Group links by gallery so navigation stays within the chosen post or event.
 const photoDialog = document.querySelector('#photo-dialog');
 const stage = document.querySelector('#photo-stage');
-const photoZoom = document.querySelector('#photo-zoom');
+const photoZoom = attachZoom(stage);
 const photoSelector = 'a[aria-controls="photo-dialog"]';
 let photos = [];
 let photoIndex = 0;
 
-function setPhotoZoom(enlarged) {
-  stage.classList.toggle('enlarged', enlarged);
-  photoZoom.textContent = enlarged ? 'Ajustar' : 'Ampliar';
-  stage.scrollTo(0, 0);
-}
 
 function showPhoto(index) {
   photoIndex = (index + photos.length) % photos.length;
@@ -262,15 +362,14 @@ function showPhoto(index) {
   message.setAttribute('role', 'status');
   message.textContent = 'Abrindo imagem…';
   stage.replaceChildren(message);
-  setPhotoZoom(false);
-  photoZoom.disabled = true;
+  photoZoom.clear();
   photoDialog.querySelector('.photo-controls').hidden = photos.length < 2;
   document.querySelector('#photo-count').textContent = (photoIndex + 1) + ' de ' + photos.length;
   img.onload = () => {
     if (!stage.contains(message)) return;
-    img.style.setProperty('--native', img.naturalWidth + 'px');
+    img.draggable = false;
     stage.replaceChildren(img);
-    photoZoom.disabled = false;
+    photoZoom.update();
   };
   img.onerror = () => {
     if (img.src !== preview.src) img.src = preview.src;
@@ -292,10 +391,6 @@ document.addEventListener('click', event => {
   showPhoto(photos.indexOf(link));
 });
 
-photoZoom.addEventListener('click', () => setPhotoZoom(!stage.classList.contains('enlarged')));
-stage.addEventListener('click', event => {
-  if (event.target.tagName === 'IMG') photoZoom.click();
-});
 document.querySelector('#photo-prev').addEventListener('click', () => showPhoto(photoIndex - 1));
 document.querySelector('#photo-next').addEventListener('click', () => showPhoto(photoIndex + 1));
 photoDialog.addEventListener('keydown', event => {
