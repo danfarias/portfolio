@@ -226,11 +226,11 @@ function attachZoom(area) {
   reset.onclick = clear;
 
   area.addEventListener('wheel', event => {
-    if (!media().length) return;
+    // Trackpad pinches arrive as Ctrl+wheel. Leave ordinary scrolling to the browser.
+    if (!event.ctrlKey || !media().length) return;
     event.preventDefault();
     const delta = event.deltaY * (event.deltaMode === 1 ? 16 : 1);
-    const speed = event.ctrlKey ? .01 : .002;
-    change(scale * Math.exp(-Math.max(-.45, Math.min(.45, delta * speed))), event);
+    change(scale * Math.exp(-Math.max(-.45, Math.min(.45, delta * .01))), event);
   }, {passive:false});
 
   // Safari sends gesture events for trackpad pinches.
