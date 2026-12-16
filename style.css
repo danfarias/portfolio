@@ -3,6 +3,7 @@
 @font-face{font-family:DM;src:url(assets/dm-bold.woff) format("woff");font-weight:700;font-display:swap}
 
 :root{
+  --art-shadow:0 0 0 1px #151e2d14,0 3px 10px #151e2d26;
   color-scheme:light;
   --paper:#e5e6e7;
   --ink:#151e2d;
@@ -177,13 +178,13 @@ section[id],footer[id]{scroll-margin-top:1.5rem}
 .project-art>*{transition:transform .35s ease}
 .project-button:hover .project-art>*{transform:scale(1.05)}
 .pragma{background:#263449;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;padding:6% 10%;gap:4%}
-.pragma img{display:block;width:100%;height:auto;box-shadow:0 .5rem 1.3rem #151e2d66;rotate:-6deg}
+.pragma img{display:block;width:100%;height:auto;box-shadow:var(--art-shadow);rotate:-6deg}
 .pragma img+img{rotate:6deg}
 .social{background:#c2c8d1;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;padding:6% 10%;gap:4%}
-.social img{display:block;width:100%;height:auto;box-shadow:0 .5rem 1.3rem #151e2d54;rotate:-5deg}
+.social img{display:block;width:100%;height:auto;box-shadow:var(--art-shadow);rotate:-5deg}
 .social img+img{rotate:5deg}
 .emovere{background:#8390a2;padding:9%}
-.emovere img{display:block;width:100%;height:auto;border:1px solid #59687b;box-shadow:0 .8rem 1.5rem #19243745}
+.emovere img{display:block;width:100%;height:auto;border:1px solid #59687b;box-shadow:var(--art-shadow)}
 .project-info{display:flex;align-items:center;justify-content:space-between;padding-top:1rem;gap:.5rem}
 .project-info .eyebrow{color:var(--muted);font-size:.79rem}
 .project-info h3{font:400 clamp(1.5rem,2.8vw,2.65rem)/1.15 var(--serif);letter-spacing:-.05em;margin-top:.26rem}
@@ -339,7 +340,7 @@ dialog.has-gallery{width:min(calc(100% - 2rem),55rem)}
 .emovere-lessons{grid-template-columns:repeat(2,minmax(0,1fr))}
 .emovere-promo{grid-template-columns:minmax(0,1fr)}
 .emovere-grid + .emovere-grid{margin-top:1.35rem}
-.emovere-grid a{border-radius:.45rem;overflow:hidden;box-shadow:0 1px 2px #151e2d18,0 4px 12px #151e2d12}
+.emovere-grid a{border-radius:.45rem;overflow:hidden;box-shadow:var(--art-shadow)}
 .emovere-grid figcaption{font-weight:700;padding-top:.15rem}
 @media(max-width:620px){.emovere-grid{grid-template-columns:1fr}}
 .emovere-grid figure{margin:0}
@@ -569,6 +570,6 @@ dialog.has-gallery{width:min(calc(100% - 2rem),55rem)}
     justify-content:center;
   }
 }
-.post-shadow img{
-  box-shadow:0 0 0 1px #151e2d14,0 3px 10px #151e2d26;
+.gallery-grid:not(.event-gallery):not(.emovere-grid) img{
+  box-shadow:var(--art-shadow);
 }
