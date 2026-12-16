@@ -4,7 +4,80 @@ const certificatesButton = document.querySelector('#open-certificates');
 const caseFields = ['category', 'title', 'description', 'role'];
 let activeTrigger;
 
-// Keep gallery images in inert templates until the visitor opens a project.
+// Read the inert templates in button order, including the collapsed projects last.
+const triggers = [...document.querySelectorAll('[data-case]')];
+const queues = new Map();
+const retainedImages = [];
+const scheduled = new Set();
+const decoded = new Set();
+const pending = [];
+let running = 0;
+
+for (const button of triggers) {
+  const template = document.getElementById(button.dataset.case);
+  const urls = [...template.content.querySelectorAll('img[src]')]
+    .map(img => new URL(img.getAttribute('src'), document.baseURI).href);
+  queues.set(button, {urls: [...new Set(urls)], urgent: false});
+}
+
+function limitedConnection() {
+  const connection = navigator.connection;
+  return connection?.saveData || ['slow-2g', '2g', '3g'].includes(connection?.effectiveType);
+}
+
+function pump() {
+  while (running < 3 && pending.length) {
+    const group = pending[0];
+    if (!group.urgent && limitedConnection()) return;
+    const url = group.urls.shift();
+    if (!group.urls.length) pending.shift();
+    if (!url || scheduled.has(url)) continue;
+    scheduled.add(url);
+    running++;
+    const img = new Image();
+    retainedImages.push(img);
+    img.fetchPriority = group.urgent ? 'high' : 'low';
+    img.src = url;
+    img.decode().then(() => decoded.add(url)).catch(() => {}).finally(() => {
+      running--;
+      pump();
+    });
+  }
+}
+
+function prioritize(button) {
+  const group = queues.get(button);
+  if (!group.urls.length) return;
+  group.urgent = true;
+  const index = pending.indexOf(group);
+  if (index >= 0) pending.splice(index, 1);
+  pending.unshift(group);
+  pump();
+}
+
+window.addEventListener('load', () => {
+  if (limitedConnection()) return;
+  const start = () => {
+    for (const group of queues.values()) {
+      if (group.urls.length && !group.urgent) pending.push(group);
+    }
+    pump();
+  };
+  if (window.requestIdleCallback) window.requestIdleCallback(start);
+  else setTimeout(start, 1500);
+}, {once:true});
+
+function reserveImages(modal) {
+  for (const img of modal.querySelectorAll('img')) {
+    if (decoded.has(img.src) || img.complete || img.classList.contains('loading')) continue;
+    img.classList.add('loading');
+    const reveal = () => img.classList.remove('loading');
+    img.addEventListener('load', reveal, {once:true});
+    img.addEventListener('error', reveal, {once:true});
+  }
+}
+
+
 const projects = new Map();
 const photoSlot = dialog.querySelector('#case-photos');
 const detailSlot = dialog.querySelector('#case-details');
@@ -23,8 +96,12 @@ function getProject(id) {
   return projects.get(id);
 }
 
-document.querySelectorAll('[data-case]').forEach(button => {
+triggers.forEach(button => {
+  for (const event of ['pointerenter', 'focusin', 'touchstart']) {
+    button.addEventListener(event, () => prioritize(button), {passive:true});
+  }
   button.addEventListener('click', () => {
+    prioritize(button);
     const project = getProject(button.dataset.case);
     if (!project) return;
     const {photos, details, fields} = project;
@@ -36,12 +113,14 @@ document.querySelectorAll('[data-case]').forEach(button => {
     detailSlot.replaceChildren(details);
     activeTrigger = button;
     dialog.classList.toggle('has-gallery', Boolean(dialog.querySelector('.case-gallery')));
+    reserveImages(dialog);
     dialog.showModal();
     dialog.scrollTop = 0;
   });
 });
 
 certificatesButton.addEventListener('click', () => {
+  reserveImages(certificatesDialog);
   certificatesDialog.showModal();
   certificatesDialog.scrollTop = 0;
 });

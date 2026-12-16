@@ -601,3 +601,9 @@ details[open]>summary::before{content:"−"}
 }
 .contact :focus-visible{outline-color:var(--light);box-shadow:0 0 0 3px var(--ink)}
 #certificates-dialog a{scroll-margin-top:8rem}
+
+/* HTML width and height reserve the intrinsic ratio before decoding. */
+dialog img{transition:opacity 200ms ease}
+dialog img.loading{opacity:0;background-color:var(--mist)}
+dialog .gallery-grid a:has(img.loading),dialog .certificate-mark:has(img.loading){background-color:var(--mist)}
+@media(prefers-reduced-motion:reduce){dialog img{transition:none}}
