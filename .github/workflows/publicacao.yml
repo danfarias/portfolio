@@ -36,7 +36,7 @@ jobs:
           if not data.strip():
               raise SystemExit(0)
           template = re.sub(r'https://[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev/abrir', 'https://contador.exemplo.workers.dev/abrir', data, count=1)
-          if hashlib.sha256(template.encode()).hexdigest() != 'c07ab3f48972f6e46157281305a1c07988d605022a4e081098d427f31bfcb80b':
+          if hashlib.sha256(template.encode()).hexdigest() != 'cefb804553d8316a76efd43ced4f6799b96a8b85333de218a8c95a7140a74d97':
               raise SystemExit('Confira o conteúdo do SITE_COUNTER.')
           html = pathlib.Path('_site/index.html')
           page = html.read_text()
