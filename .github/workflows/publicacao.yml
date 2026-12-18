@@ -36,14 +36,18 @@ jobs:
           if not data.strip():
               raise SystemExit(0)
           template = re.sub(r'https://[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev/abrir', 'https://contador.exemplo.workers.dev/abrir', data, count=1)
-          if hashlib.sha256(template.encode()).hexdigest() != 'cefb804553d8316a76efd43ced4f6799b96a8b85333de218a8c95a7140a74d97':
+          version = hashlib.sha256(template.encode()).hexdigest()
+          if version not in {
+              'cefb804553d8316a76efd43ced4f6799b96a8b85333de218a8c95a7140a74d97',
+              '9234299ad076b47d71b3ea773e873f7b37bdbb906d708bcc75cb6846c59536ba',
+          }:
               raise SystemExit('Confira o conteúdo do SITE_COUNTER.')
           html = pathlib.Path('_site/index.html')
           page = html.read_text()
           if page.count('</body>') != 1:
               raise SystemExit('Confira o fechamento do HTML.')
           pathlib.Path('_site/contador.js').write_text(data)
-          html.write_text(page.replace('</body>', '<script defer src="contador.js?v=1"></script></body>'))
+          html.write_text(page.replace('</body>', f'<script defer src="contador.js?v={version[:12]}"></script></body>'))
           PYTHON
           if [ -f _site/contador.js ]; then node --check _site/contador.js 2>/dev/null; fi
       - uses: actions/upload-pages-artifact@v4
