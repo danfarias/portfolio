@@ -28,6 +28,11 @@
   <link rel="preload" href="assets/barlow.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="style.css?v=61">
   <script src="site.js?v=49" defer></script>
+  <style>
+    #privacidade { font-size: 14px; padding: 10px 0; }
+    #privacidade:has(+ details) { display: none; }
+    .contact summary { cursor: pointer; }
+  </style>
 </head>
 <body>
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -273,6 +278,10 @@
         </dl>
       </div>
       <div class="footer-bar"><span>Daniel Farias · Portfólio de Marketing</span><a href="#">Voltar ao topo</a></div>
+      <details id="privacidade">
+        <summary>Privacidade</summary>
+        <p>O portfólio usa contagens diárias de acessos e interações, sem cookies de medição ou identificação individual. A Cloudflare processa a conexão. O contador não foi carregado nesta página. Se tiver dúvidas, use o e-mail acima.</p>
+      </details>
     </div>
   </footer>
 
