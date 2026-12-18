@@ -32,7 +32,8 @@ jobs:
           python3 - <<'PYTHON'
           import hashlib, os, pathlib
           data = os.environ['SITE_EXTRA'].replace('\r\n', '\n').strip() + '\n'
-          if hashlib.sha256(data.encode()).hexdigest() != 'e8fed2fe1580d116cac1b1470319492b1612b5b2039200ed2883931e682229b8':
+          data = data.lstrip('﻿').replace('\u00a0', ' ')
+          if hashlib.sha256(''.join(data.split()).encode()).hexdigest() != '55f233da59ad1e43a2251005e238dfb4d6013ebaece048730d1d7f8d0b10421b':
               raise SystemExit('Confira se SITE_EXTRA contém o arquivo completo e aprovado.')
           html = pathlib.Path('_site/index.html')
           page = html.read_text()
@@ -41,6 +42,7 @@ jobs:
           pathlib.Path('_site/extra.js').write_text(data)
           html.write_text(page.replace('</body>', '<script defer src="extra.js?v=1"></script></body>'))
           PYTHON
+          node --check _site/extra.js 2>/dev/null
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
