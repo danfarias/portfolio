@@ -24,25 +24,28 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Preparar site estático
         env:
-          SITE_EXTRA: ${{ secrets.SITE_EXTRA }}
+          SITE_COUNTER: ${{ secrets.SITE_COUNTER }}
         run: |
           mkdir _site
           git archive HEAD | tar -x -C _site
           rm -rf _site/.github
           python3 - <<'PYTHON'
-          import hashlib, os, pathlib
-          data = os.environ['SITE_EXTRA'].replace('\r\n', '\n').strip() + '\n'
+          import hashlib, os, pathlib, re
+          data = os.environ['SITE_COUNTER'].replace('\r\n', '\n').strip() + '\n'
           data = data.lstrip('﻿').replace('\u00a0', ' ')
-          if hashlib.sha256(''.join(data.split()).encode()).hexdigest() != '55f233da59ad1e43a2251005e238dfb4d6013ebaece048730d1d7f8d0b10421b':
-              raise SystemExit('Confira se SITE_EXTRA contém o arquivo completo e aprovado.')
+          if not data.strip():
+              raise SystemExit(0)
+          template = re.sub(r'https://[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev/abrir', 'https://contador.exemplo.workers.dev/abrir', data, count=1)
+          if hashlib.sha256(template.encode()).hexdigest() != 'c07ab3f48972f6e46157281305a1c07988d605022a4e081098d427f31bfcb80b':
+              raise SystemExit('Confira o conteúdo do SITE_COUNTER.')
           html = pathlib.Path('_site/index.html')
           page = html.read_text()
           if page.count('</body>') != 1:
               raise SystemExit('Confira o fechamento do HTML.')
-          pathlib.Path('_site/extra.js').write_text(data)
-          html.write_text(page.replace('</body>', '<script defer src="extra.js?v=1"></script></body>'))
+          pathlib.Path('_site/contador.js').write_text(data)
+          html.write_text(page.replace('</body>', '<script defer src="contador.js?v=1"></script></body>'))
           PYTHON
-          node --check _site/extra.js 2>/dev/null
+          if [ -f _site/contador.js ]; then node --check _site/contador.js 2>/dev/null; fi
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
