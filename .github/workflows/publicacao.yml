@@ -48,6 +48,9 @@ jobs:
           if [ -f _site/contador.js ]; then node --check _site/contador.js 2>/dev/null; fi
       - uses: actions/upload-pages-artifact@v4
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: _site
       - uses: actions/deploy-pages@v4
         id: deploy
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
