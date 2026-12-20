@@ -670,8 +670,8 @@ a[aria-controls="photo-dialog"]{cursor:zoom-in}
   display:grid;place-items:center;width:2.375rem;height:2.375rem;
   font-size:.85rem;font-weight:700
 }
-html[lang="pt-BR"] .languages span[lang="pt-BR"],
-html[lang="en"] .languages span[lang="en"]{color:var(--ink);background:var(--light)}
+html[lang="pt-BR"] .languages span[lang="en"],
+html[lang="en"] .languages span[lang="pt-BR"]{color:var(--ink);background:var(--light)}
 .languages:hover{background:#2c3b51}
 @media(min-width:1051px){
   .topbar nav{order:1;margin-left:auto;gap:clamp(1.15rem,3vw,3rem)}
