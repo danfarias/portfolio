@@ -295,7 +295,6 @@
     "Idioma": "Language",
     "Ativar contagem": "Enable counting",
     "Desativar contagem": "Disable counting",
-    "Contagem bloqueada pelo navegador": "Counting blocked by your browser",
     "Preferência indisponível neste navegador": "This browser can’t save your preference",
     "pt_BR": "en_US"
   };
@@ -337,6 +336,17 @@
   function syncPrivacy() {
     const box = footer.querySelector('details:not(#privacidade)');
     if (!box) return;
+    // A browser privacy signal takes precedence over the site's toggle.
+    const disabled = box.querySelector('button:disabled');
+    if (disabled) {
+      const notice = box.querySelector('p');
+      notice.textContent = "Seu navegador solicitou privacidade. Esta visita e seus cliques não entram na contagem. Essa preferência é controlada pelo navegador.";
+      privacyText.set(notice, [
+        notice.textContent,
+        'Your browser sent a privacy signal. This visit and your clicks won’t be counted. You can manage this preference in your browser.'
+      ]);
+      disabled.remove();
+    }
     for (const el of box.querySelectorAll('summary,p,button')) {
       const current = el.textContent;
       let pair = privacyText.get(el);
