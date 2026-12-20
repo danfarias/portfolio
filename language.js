@@ -292,14 +292,13 @@
     "Logotipo do ADMAX Hack": "ADMAX Hack logo",
     "Logotipo do FEST’UP": "FEST’UP logo",
     "(11) 98084-8806": "+55 11 98084-8806",
-    "Idioma": "Language",
+    "Mudar para inglês": "Switch to Portuguese",
     "Ativar contagem": "Enable counting",
     "Desativar contagem": "Disable counting",
     "Preferência indisponível neste navegador": "This browser can’t save your preference",
     "pt_BR": "en_US"
   };
   const picker = document.querySelector('.languages');
-  const buttons = picker.querySelectorAll('button');
   const original = new Map();
   const footer = document.querySelector('footer .shell');
   const key = 'portfolio:language';
@@ -364,17 +363,12 @@
       const value = pair[Number(useEnglish)];
       if (node.nodeValue !== value) node.nodeValue = value;
     }
-    for (const button of buttons) {
-      button.setAttribute('aria-pressed', String(button.lang === (useEnglish ? 'en' : 'pt-BR')));
-    }
     syncPrivacy();
     // Rebuild case content from the translated templates on the next open.
     projects.clear();
   }
-  picker.addEventListener('click', event => {
-    const button = event.target.closest('button');
-    if (!button) return;
-    useEnglish = button.lang === 'en';
+  picker.addEventListener('click', () => {
+    useEnglish = !useEnglish;
     const language = useEnglish ? 'en' : 'pt';
     apply();
     try { localStorage.setItem(key, language); } catch {}

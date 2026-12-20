@@ -662,17 +662,16 @@ a[aria-controls="photo-dialog"]{cursor:zoom-in}
 
 /* Language switch */
 .languages:not([hidden]){
-  display:flex;align-items:center;padding:3px;background:var(--ink);
-  border-radius:2rem;flex:none;margin-left:auto
+  display:flex;align-items:center;padding:3px;background:var(--ink);color:var(--light);
+  border:0;border-radius:0;flex:none;margin-left:auto;cursor:pointer
 }
-.languages button{
-  display:grid;place-items:center;width:2.55rem;height:2.25rem;
-  font-size:.85rem;font-weight:700;cursor:pointer;border:0;
-  border-radius:2rem;padding:0;background:transparent;color:var(--light)
+.languages span{
+  display:grid;place-items:center;width:2.375rem;height:2.375rem;
+  font-size:.85rem;font-weight:700
 }
-.languages button[aria-pressed=true]{color:var(--ink);background:var(--light)}
-.languages button[aria-pressed=false]:hover{background:#ffffff26}
-.languages button:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
+html[lang="pt-BR"] .languages span[lang="pt-BR"],
+html[lang="en"] .languages span[lang="en"]{color:var(--ink);background:var(--light)}
+.languages:hover{background:#2c3b51}
 @media(min-width:1051px){
   .topbar nav{order:1;margin-left:auto;gap:clamp(1.15rem,3vw,3rem)}
   .languages:not([hidden]){order:2;margin-left:clamp(1.4rem,3vw,3rem)}
@@ -684,7 +683,6 @@ a[aria-controls="photo-dialog"]{cursor:zoom-in}
   .languages:not([hidden]){margin-right:.5rem}
 }
 @media(max-width:390px){
-  .languages button{width:2.3rem}
   .languages:not([hidden]){margin-right:0}
 }
 @media(max-width:355px){
