@@ -662,6 +662,7 @@ a[aria-controls="photo-dialog"]{cursor:zoom-in}
 
 /* Language switch */
 .languages:not([hidden]){
+  transform:translateX(-3px);
   display:flex;align-items:center;padding:3px;background:var(--ink);color:var(--light);
   border:0;border-radius:0;flex:none;margin-left:auto;cursor:pointer
 }
