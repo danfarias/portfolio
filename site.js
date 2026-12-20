@@ -297,6 +297,10 @@ const statusText = document.querySelector('#pdf-status');
 const pdfZoom = attachZoom(pages);
 let currentPdf;
 
+function viewerText(pt, en) {
+  return document.documentElement.lang === 'en' ? en : pt;
+}
+
 function resetViewer() {
   currentPdf?.task?.destroy().catch(() => {});
   currentPdf = null;
@@ -310,7 +314,7 @@ async function showCertificate(link) {
   const session = currentPdf = {};
   const title = link.firstChild.textContent.trim();
   viewer.querySelector('h2').textContent = title;
-  statusText.textContent = 'Abrindo certificado…';
+  statusText.textContent = viewerText('Abrindo certificado…', 'Opening certificate…');
   viewer.showModal();
   try {
     const pdfjs = await import('./assets/pdfjs/pdf.min.mjs');
@@ -328,7 +332,7 @@ async function showCertificate(link) {
       canvas.width = Math.ceil(viewport.width);
       canvas.height = Math.ceil(viewport.height);
       canvas.setAttribute('role', 'img');
-      canvas.setAttribute('aria-label', title + ', página ' + number + ' de ' + pdf.numPages);
+      canvas.setAttribute('aria-label', title + viewerText(', página ', ', page ') + number + viewerText(' de ', ' of ') + pdf.numPages);
       await page.render({canvasContext:canvas.getContext('2d'), viewport}).promise;
       if (currentPdf !== session) return;
       pages.append(canvas);
@@ -336,7 +340,7 @@ async function showCertificate(link) {
       pdfZoom.update();
     }
   } catch {
-    if (currentPdf === session) statusText.textContent = 'Não foi possível exibir o certificado. Feche a janela e tente novamente.';
+    if (currentPdf === session) statusText.textContent = viewerText('Não foi possível exibir o certificado. Feche a janela e tente novamente.', 'Couldn’t display the certificate. Close this window and try again.');
   }
 }
 
@@ -370,11 +374,11 @@ function showPhoto(index) {
   img.alt = link.getAttribute('aria-label') || preview.alt;
   const message = document.createElement('p');
   message.setAttribute('role', 'status');
-  message.textContent = 'Abrindo imagem…';
+  message.textContent = viewerText('Abrindo imagem…', 'Loading image…');
   stage.replaceChildren(message);
   photoZoom.clear();
   photoDialog.querySelector('.photo-controls').hidden = photos.length < 2;
-  document.querySelector('#photo-count').textContent = (photoIndex + 1) + ' de ' + photos.length;
+  document.querySelector('#photo-count').textContent = (photoIndex + 1) + viewerText(' de ', ' of ') + photos.length;
   img.onload = () => {
     if (!stage.contains(message)) return;
     img.draggable = false;
@@ -383,7 +387,7 @@ function showPhoto(index) {
   };
   img.onerror = () => {
     if (img.src !== preview.src) img.src = preview.src;
-    else message.textContent = 'Não foi possível carregar a imagem.';
+    else message.textContent = viewerText('Não foi possível carregar a imagem.', 'Couldn’t load this image.');
   };
   img.src = link.href;
 }

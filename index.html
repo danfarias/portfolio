@@ -26,8 +26,9 @@
   <link rel="icon" href="assets/df.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/barlow.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=61">
-  <script src="site.js?v=49" defer></script>
+  <link rel="stylesheet" href="style.css?v=62">
+  <script src="site.js?v=50" defer></script>
+  <script src="language.js?v=1" defer></script>
   <style>
     #privacidade { font-size: 14px; padding: 10px 0; }
     #privacidade:has(+ details) { display: none; }
@@ -39,6 +40,10 @@
   <div class="menu-background">
     <header class="shell topbar">
       <a class="brand" href="#" aria-label="Daniel Farias, início"><span class="mark" aria-hidden="true">DF</span><span>Daniel Farias</span></a>
+      <div class="languages" role="group" aria-label="Idioma" hidden>
+        <button type="button" lang="pt-BR" aria-label="Português" aria-pressed="true">PT</button>
+        <button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
       <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" hidden>Menu<span aria-hidden="true"></span></button>
       <nav id="main-nav" aria-label="Navegação principal">
         <a href="#projetos">Projetos</a>
