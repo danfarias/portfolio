@@ -689,3 +689,31 @@ html[lang="en"] .languages span[lang="pt-BR"]{color:var(--ink);background:var(--
 @media(max-width:355px){
   .topbar .brand span+span{display:none}
 }
+
+/* Footer privacy disclosure, including the dynamically inserted control. */
+.contact .shell > details{
+  margin-top:-8px;
+  padding:0 0 max(1rem, env(safe-area-inset-bottom)) !important;
+}
+.contact summary{
+  width:fit-content;
+  min-height:44px;
+  line-height:1.4;
+  gap:.75rem;
+  font-weight:700;
+}
+.contact details > summary::before{
+  content:"";
+  box-sizing:border-box;
+  background:
+    linear-gradient(currentColor,currentColor) center / 12px 2px no-repeat,
+    linear-gradient(currentColor,currentColor) center / 2px 12px no-repeat;
+}
+.contact details[open] > summary::before{background-size:12px 2px,0 0}
+.contact details p{
+  margin:.625rem 0 .5rem;
+  max-width:84ch;
+  line-height:1.65;
+  color:#dce2eb;
+}
+.contact details button{min-height:44px;text-underline-offset:.25em}
