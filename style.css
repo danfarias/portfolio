@@ -72,9 +72,9 @@ section[id],footer[id]{scroll-margin-top:1.5rem}
 .hero-waves::before{
   left:0;
   width:47vw;
-  aspect-ratio:1040 / 440;
+  aspect-ratio:1160 / 520;
   --wave-direction:to right;
-  background-image:url(assets/ondas-esquerda.svg?v=67);
+  background-image:url(assets/ondas-esquerda.svg?v=68);
 }
 .hero-waves::after{
   right:0;
@@ -84,7 +84,7 @@ section[id],footer[id]{scroll-margin-top:1.5rem}
   background-image:url(assets/ondas-direita.svg?v=43);
 }
 @media (max-width:1500px){
-  .hero-waves::before{width:44vw;aspect-ratio:auto;height:96px}
+  .hero-waves::before{width:44vw;aspect-ratio:auto;height:11vw}
   .hero-waves::after{width:11vw}
 }
 .hero{
@@ -555,7 +555,7 @@ dialog.has-gallery{width:min(calc(100% - 2rem),55rem)}
   .topbar{min-height:4rem}
   .hero{min-height:min(calc(100svh - 4rem + 3px),83vw);--hero-top-gap:1.5rem;--hero-kicker-gap:1rem;--hero-title-gap:1.5rem}
   .hero-intro{font-size:clamp(1rem,1.45vw,1.25rem)}
-  .hero-waves::before{height:10svh}
+  .hero-waves::before{max-height:16svh}
 }
 @media(min-width:661px) and (max-width:1000px){
   .hero-intro{font-size:1.05rem}
