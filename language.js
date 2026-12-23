@@ -1,8 +1,9 @@
 (() => {
   const english = {
+    "Satisfação no delivery": "Food delivery satisfaction",
     "Março de 2026 – até o momento": "March 2026 – Present",
     "Agosto de 2025 – dezembro de 2025": "August 2025 – December 2025",
-    "Criei convites para atrair doadores e voluntários no Dia das Crianças.": "I wrote Children’s Day appeals for donors and volunteers.",
+    "Criei convites para doadores e voluntários na campanha de Dia das Crianças.": "I wrote Children’s Day invitations for donors and volunteers.",
     "Liderei uma caça ao tesouro na Belas Artes. Quem encontrava um ingresso para o FEST’UP ganhava outro para levar um amigo.": "I led a campus treasure hunt at Belas Artes. Each student who found a FEST’UP ticket got a second one to bring a friend.",
     "Na Cápsula, concentrei boa parte do meu trabalho na divulgação do FEST’UP. Liderei o planejamento de uma caça ao tesouro no campus e conduzi a edição da manhã.": "Much of my work at Cápsula focused on promoting FEST’UP. I led the planning for a campus treasure hunt and ran the morning round.",
     "Ajudei a escrever as charadas e a adaptar as pistas dos Stories para as TVs da faculdade. No festival, dei apoio à palestrante do workshop de criação de conteúdo.": "I helped write the clues and adapt them from Instagram Stories for campus TV screens. At the festival, I assisted the speaker leading the content creation workshop.",
@@ -91,7 +92,7 @@
     "Satisfação em aplicativos de delivery": "Customer satisfaction with food delivery apps",
     "Pesquisa quantitativa · 2026": "Quantitative research · 2026",
     "NPS por aplicativo": "NPS by app",
-    "O que pesa mais na satisfação de quem pede comida por aplicativo? Comparamos o iFood e o 99Food a partir de 58 respostas e analisamos sete aspectos da experiência de compra.": "What matters most to people ordering food online? We compared iFood and 99Food using 58 survey responses and examined seven aspects of the ordering experience.",
+    "Analisamos 58 respostas sobre iFood e 99Food para entender como preço, prazo e outros cinco fatores se relacionam com a satisfação.": "We analyzed 58 survey responses to see how price, delivery time and five other factors related to satisfaction with iFood and 99Food.",
     "Ver análise de delivery": "View delivery study",
     "48,9": "48.9",
     "18,2": "18.2",
