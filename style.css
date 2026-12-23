@@ -192,9 +192,10 @@ section[id],footer[id]{scroll-margin-top:1.5rem}
 .pragma{background:#263449;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;padding:6% 10%;gap:4%}
 .pragma img{display:block;width:100%;height:auto;box-shadow:var(--art-shadow);rotate:-6deg}
 .pragma img+img{rotate:6deg}
-.social{background:#c2c8d1;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;padding:6% 10%;gap:4%}
+.social{background:#c2c8d1;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;padding:5%;gap:2%}
 .social img{display:block;width:100%;height:auto;box-shadow:var(--art-shadow);rotate:-5deg}
-.social img+img{rotate:5deg}
+.social img:nth-child(2){rotate:0deg;translate:0 -8%;z-index:1}
+.social img:last-child{rotate:5deg}
 .emovere{background:#8390a2;padding:9%}
 .emovere img{display:block;width:100%;height:auto;border:1px solid #59687b;box-shadow:var(--art-shadow)}
 .project-info{display:flex;align-items:center;justify-content:space-between;padding-top:1rem;gap:.5rem}
@@ -809,3 +810,14 @@ html[lang="en"] .languages span[lang="pt-BR"]{color:var(--ink);background:var(--
   .delivery-preview .delivery-nps>div{grid-template-columns:4.3rem 1fr 2.5rem;font-size:.85rem}
   .delivery-preview .delivery-nps span small{display:block}
 }
+
+.study-cover{width:100%;position:relative;margin:auto 0 1rem}
+.study-cover img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.study-cover figcaption{position:absolute;bottom:.55rem;left:.55rem;padding:.25rem .55rem;background:#151e2de6;color:white;font-size:.75rem}
+.gallery-grid.study-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem}
+.study-grid img{aspect-ratio:16/9;object-fit:contain;background:#39281f}
+.study-grid figcaption{font-size:.9rem;margin-top:.5rem;color:var(--muted)}
+.survey-list{padding-left:1.5rem;margin:.8rem 0}
+.survey-list li+li{margin-top:.6rem}
+.study-report{display:inline-block;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:600px){.gallery-grid.study-grid{grid-template-columns:1fr}}
