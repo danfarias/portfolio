@@ -781,3 +781,31 @@ html[lang="en"] .languages span[lang="pt-BR"]{color:var(--ink);background:var(--
   .delivery-study table{font-size:.8rem}
   .delivery-study th,.delivery-study td{padding:.5rem .15rem}
 }
+
+/* Projetos complementares e jornada proposta para moda festa */
+.more-project-list .delivery-preview{display:flex;grid-column:auto;align-items:stretch;gap:0}
+.delivery-preview>div{display:contents}
+.delivery-preview .extra-project-link{order:1;align-self:flex-start}
+.delivery-preview .delivery-nps,.fashion-route{margin:auto 0 1rem;min-height:11.5rem;padding:1rem}
+.fashion-route,.fashion-flow{display:grid;list-style:none;width:100%;gap:.85rem}
+.fashion-route{background:var(--ink);color:var(--light);align-content:center}
+.fashion-route li{display:grid;grid-template-columns:1.5rem 1fr auto;align-items:baseline;gap:.5rem;font-size:.92rem}
+.fashion-route li+li{border-top:1px solid #ffffff40;padding-top:.8rem}
+.fashion-route small,.fashion-flow small{font-weight:700;letter-spacing:.08em}
+.fashion-route small{color:#abc3e8}
+.fashion-route span{font-family:var(--serif);font-style:italic}
+.fashion-case details{border-bottom:1px solid var(--line)}
+.fashion-case summary{min-height:44px}
+.fashion-case details>p,.fashion-note{font-size:.9rem;color:var(--muted);margin-top:.65rem}
+.fashion-flow{grid-template-columns:repeat(3,minmax(0,1fr));margin:1rem 0;padding:0}
+.fashion-flow li{display:flex;flex-direction:column;padding:1rem;background:var(--light);border-top:3px solid #8da6cb}
+.fashion-flow h4{font:400 1.38rem/1.1 var(--serif);margin:.65rem 0}
+.fashion-flow p{font-size:.92rem;margin-bottom:1rem}
+.fashion-flow strong{margin-top:auto;padding-top:.7rem;border-top:1px solid var(--line);font-size:.85rem}
+@media(max-width:760px){.fashion-flow{grid-template-columns:1fr}}
+@media(max-width:440px),(min-width:661px) and (max-width:930px){
+  .fashion-route li{grid-template-columns:1.5rem 1fr;gap:0 .35rem}
+  .fashion-route span{grid-column:2}
+  .delivery-preview .delivery-nps>div{grid-template-columns:4.3rem 1fr 2.5rem;font-size:.85rem}
+  .delivery-preview .delivery-nps span small{display:block}
+}

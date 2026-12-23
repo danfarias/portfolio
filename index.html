@@ -26,9 +26,9 @@
   <link rel="icon" href="assets/df.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/barlow.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=70">
+  <link rel="stylesheet" href="style.css?v=71">
   <script src="site.js?v=50" defer></script>
-  <script src="language.js?v=7" defer></script>
+  <script src="language.js?v=8" defer></script>
   <style>
     #privacidade { font-size: 14px; padding: 10px 0; }
     #privacidade:has(+ details) { display: none; }
@@ -113,6 +113,13 @@
       <details class="more-projects">
         <summary>Ver mais projetos</summary>
         <div class="more-project-list">
+          <article class="fashion-preview">
+            <p class="eyebrow">Consultoria acadêmica · 2026</p>
+            <h3>Branding para moda festa</h3>
+            <p class="extra-project-description">Como mostrar o cuidado de um ateliê antes da primeira prova? Propusemos uma estratégia de marca que conecta o Instagram, o atendimento e a experiência na loja.</p>
+            <ol class="fashion-route"><li><small>01</small><strong>Instagram</strong><span>Mostrar o ajuste</span></li><li><small>02</small><strong>Atendimento</strong><span>Preparar a visita</span></li><li><small>03</small><strong>Loja</strong><span>Orientar a escolha</span></li></ol>
+            <button type="button" class="button extra-project-link" data-case="moda-festa" aria-haspopup="dialog">Ver proposta de branding</button>
+          </article>
           <article class="delivery-preview">
             <div>
               <p class="eyebrow">Pesquisa quantitativa · 2026</p>
@@ -727,6 +734,42 @@
       </section>
     </div>
   </template>
+  <template id="moda-festa">
+    <span data-category>Consultoria acadêmica · 2026</span><span data-title>Branding para moda festa</span>
+    <span data-description>Uma foto mostra o vestido pronto. Como mostrar também o trabalho de quem escolhe o tecido com a cliente e ajusta a peça ao corpo dela? Essa pergunta guiou nossa proposta de consultoria acadêmica para um ateliê de moda festa.</span>
+    <span data-role>Na disciplina de Branding e Gestão de Marcas da Belas Artes, participei de todas as etapas com o grupo. Fizemos a pesquisa de mercado e a análise SWOT, definimos o posicionamento e propusemos uma identidade visual. Também ajudei a planejar a campanha, elaborar o orçamento e montar a apresentação.</span>
+    <div data-details class="fashion-case">
+      <section class="case-role">
+        <h3>O que diferencia o ateliê</h3>
+        <p>Cruzamos pesquisas publicadas sobre consumo de moda com uma análise da comunicação de cinco marcas do setor. Identificamos uma oportunidade de dar mais visibilidade à experiência do ateliê, ao atendimento personalizado e à exclusividade das peças sob medida.</p>
+      </section>
+      <section class="case-role">
+        <h3>Identidade e experiência de marca</h3>
+        <p>Propusemos combinar títulos em fonte serifada com textos simples e acolhedores. Para dar vida à história da marca, sugerimos vídeos com depoimentos de clientes e cenas das provas. Na loja, a proposta inclui luz quente na área de prova, aroma suave e flores na recepção.</p>
+      </section>
+      <div class="case-gallery">
+        <details>
+          <summary>Da primeira mensagem à prova do vestido</summary>
+          <p>Jornada proposta e indicadores para acompanhar cada etapa.</p>
+          <ol class="fashion-flow">
+              <li><small>01 · Instagram</small><h4>Mostrar o ajuste</h4><p>Um vídeo curto acompanha o caimento de um vestido antes e depois do ajuste. A legenda convida a cliente a agendar uma prova.</p><strong>Conversas iniciadas pelo Instagram</strong></li>
+              <li><small>02 · Atendimento</small><h4>Preparar a visita</h4><p>A equipe responde às dúvidas em até 24 horas e registra no WhatsApp o interesse em agendar uma prova.</p><strong>Tempo de resposta e provas agendadas</strong></li>
+              <li><small>03 · Loja</small><h4>Orientar a escolha</h4><p>Uma seleção menor de peças nas araras abre espaço para a consultora mostrar opções de tecido, modelagem e ajustes.</p><strong>Provas que se convertem em vendas</strong></li>
+          </ol>
+        </details>
+      </div>
+      <section class="case-role">
+        <h3>Campanha Mães e Filhas</h3>
+        <p>Para formandas e debutantes, planejamos um encontro com as mães no ateliê. A ideia era reunir as amigas para uma prova em grupo com orientação individual. Os convites seriam distribuídos em parceria com comissões de formatura, mediante autorização das escolas.</p>
+      </section>
+      <section class="case-role">
+        <h3>Prioridades e avaliação</h3>
+        <p>Organizamos o orçamento por frente de trabalho e priorizamos o ambiente da loja, a identidade visual e a produção de conteúdo. Para acompanhar a proposta, sugerimos registrar a origem dos contatos, os agendamentos e as vendas após as provas.</p>
+        <p class="fashion-note">Projeto acadêmico em grupo. As ações e os indicadores fazem parte da proposta. A identidade do ateliê foi preservada.</p>
+      </section>
+    </div>
+  </template>
+
   <template id="delivery">
     <span data-category>Pesquisa quantitativa · 2026</span><span data-title>Satisfação em aplicativos de delivery</span>
     <span data-description>Nossa hipótese era que o tempo de entrega teria a relação mais forte com a satisfação geral. Na amostra, o preço e o custo-benefício ficaram ligeiramente à frente.</span>
