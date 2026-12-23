@@ -290,7 +290,7 @@ function attachZoom(area) {
   return {clear, update};
 }
 
-// Load the PDF renderer only when a certificate is requested.
+// Load the PDF renderer only when a PDF is requested.
 const viewer = document.querySelector('#pdf-dialog');
 const pages = document.querySelector('#pdf-pages');
 const statusText = document.querySelector('#pdf-status');
@@ -309,12 +309,14 @@ function resetViewer() {
   statusText.textContent = '';
 }
 
-async function showCertificate(link) {
+async function showPdf(link) {
   resetViewer();
   const session = currentPdf = {};
-  const title = link.firstChild.textContent.trim();
+  const title = link.classList.contains('study-report')
+    ? viewerText('Relatório de delivery', 'Food delivery report')
+    : link.firstChild.textContent.trim();
   viewer.querySelector('h2').textContent = title;
-  statusText.textContent = viewerText('Abrindo certificado…', 'Opening certificate…');
+  statusText.textContent = viewerText('Abrindo PDF…', 'Opening PDF…');
   viewer.showModal();
   try {
     const pdfjs = await import('./assets/pdfjs/pdf.min.mjs');
@@ -340,15 +342,16 @@ async function showCertificate(link) {
       pdfZoom.update();
     }
   } catch {
-    if (currentPdf === session) statusText.textContent = viewerText('Não foi possível exibir o certificado. Feche a janela e tente novamente.', 'Couldn’t display the certificate. Close this window and try again.');
+    if (currentPdf === session) statusText.textContent = viewerText('Não foi possível exibir o PDF. Feche a janela e tente novamente.', 'Couldn’t display the PDF. Close this window and try again.');
   }
 }
 
-document.querySelectorAll('a[aria-controls="pdf-dialog"]').forEach(link => {
-  link.addEventListener('click', event => {
-    event.preventDefault();
-    showCertificate(link);
-  });
+// Project links are added when a case opens.
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[aria-controls="pdf-dialog"], a[href$=".pdf" i]');
+  if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  showPdf(link);
 });
 viewer.addEventListener('close', () => { if (!viewer.open) resetViewer(); });
 viewer.addEventListener('click', event => {
