@@ -26,9 +26,9 @@
   <link rel="icon" href="assets/df.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/barlow.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=69">
+  <link rel="stylesheet" href="style.css?v=70">
   <script src="site.js?v=50" defer></script>
-  <script src="language.js?v=6" defer></script>
+  <script src="language.js?v=7" defer></script>
   <style>
     #privacidade { font-size: 14px; padding: 10px 0; }
     #privacidade:has(+ details) { display: none; }
@@ -113,6 +113,15 @@
       <details class="more-projects">
         <summary>Ver mais projetos</summary>
         <div class="more-project-list">
+          <article class="delivery-preview">
+            <div>
+              <p class="eyebrow">Pesquisa quantitativa · 2026</p>
+              <h3>Satisfação em aplicativos de delivery</h3>
+              <p class="extra-project-description">O que pesa mais na satisfação de quem pede comida por aplicativo? Comparamos o iFood e o 99Food a partir de 58 respostas e analisamos sete aspectos da experiência de compra.</p>
+              <button type="button" class="button extra-project-link" data-case="delivery" aria-haspopup="dialog">Ver análise de delivery</button>
+            </div>
+            <figure class="delivery-nps"><figcaption>NPS por aplicativo</figcaption><div><span>iFood <small>(n=47)</small></span><i aria-hidden="true"><b style="width:24.45%"></b></i><strong>48,9</strong></div><div><span>99Food <small>(n=11)</small></span><i aria-hidden="true"><b style="width:9.1%"></b></i><strong>18,2</strong></div><div aria-hidden="true"><span></span><small><span>−100</span><span>0</span><span>+100</span></small></div></figure>
+          </article>
           <article>
             <p class="eyebrow">Agência Cápsula · 2025</p>
             <h3>FEST’UP</h3>
@@ -718,6 +727,45 @@
       </section>
     </div>
   </template>
+  <template id="delivery">
+    <span data-category>Pesquisa quantitativa · 2026</span><span data-title>Satisfação em aplicativos de delivery</span>
+    <span data-description>Nossa hipótese era que o tempo de entrega teria a relação mais forte com a satisfação geral. Na amostra, o preço e o custo-benefício ficaram ligeiramente à frente.</span>
+    <span data-role>Na disciplina de Pesquisa Quantitativa da Belas Artes, realizamos uma pesquisa on-line e analisamos as respostas no Excel. Comparamos as avaliações por aplicativo e frequência de uso e calculamos o Net Promoter Score (NPS) e as correlações de Pearson.</span>
+    <div data-details class="delivery-study">
+      <section class="case-gallery">
+        <h3>Qual aplicativo os participantes recomendariam?</h3>
+        <p>O NPS da amostra foi de 43,1 pontos. Para calcular o índice, subtraímos o percentual de detratores (notas de 0 a 6) do percentual de promotores (9 e 10).</p>
+        <figure class="delivery-nps"><figcaption>NPS por aplicativo</figcaption><div><span>iFood <small>(n=47)</small></span><i aria-hidden="true"><b style="width:24.45%"></b></i><strong>48,9</strong></div><div><span>99Food <small>(n=11)</small></span><i aria-hidden="true"><b style="width:9.1%"></b></i><strong>18,2</strong></div><div aria-hidden="true"><span></span><small><span>−100</span><span>0</span><span>+100</span></small></div></figure>
+      </section>
+      <section class="case-role">
+        <h3>Satisfação por atributo</h3>
+        <p>A facilidade de uso recebeu a melhor nota. Já preço e tempo de entrega tiveram as correlações mais altas com a satisfação geral. Uma correlação indica associação e, por si só, não comprova causa.</p>
+        <table>
+          <thead><tr><th scope="col">Atributo</th><th scope="col">Média (1 a 6)</th><th scope="col">Correlação (r)</th></tr></thead>
+          <tbody>
+                <tr><th scope="row">Preço e custo-benefício</th><td><span>4,45</span><i aria-hidden="true" style="--fill:69.0%"></i></td><td><span>0,717</span><i aria-hidden="true" style="--fill:71.7%"></i></td></tr>
+                <tr><th scope="row">Tempo de entrega</th><td><span>4,69</span><i aria-hidden="true" style="--fill:73.8%"></i></td><td><span>0,700</span><i aria-hidden="true" style="--fill:70.0%"></i></td></tr>
+                <tr><th scope="row">Resolução de problemas *</th><td><span>4,30</span><i aria-hidden="true" style="--fill:66.0%"></i></td><td><span>0,665</span><i aria-hidden="true" style="--fill:66.5%"></i></td></tr>
+                <tr><th scope="row">Variedade de produtos e ofertas</th><td><span>4,93</span><i aria-hidden="true" style="--fill:78.6%"></i></td><td><span>0,590</span><i aria-hidden="true" style="--fill:59.0%"></i></td></tr>
+                <tr><th scope="row">Facilidade de uso</th><td><span>5,59</span><i aria-hidden="true" style="--fill:91.8%"></i></td><td><span>0,447</span><i aria-hidden="true" style="--fill:44.7%"></i></td></tr>
+                <tr><th scope="row">Qualidade do pedido</th><td><span>4,78</span><i aria-hidden="true" style="--fill:75.6%"></i></td><td><span>0,275</span><i aria-hidden="true" style="--fill:27.5%"></i></td></tr>
+                <tr><th scope="row">Atendimento do entregador</th><td><span>5,29</span><i aria-hidden="true" style="--fill:85.8%"></i></td><td><span>0,104</span><i aria-hidden="true" style="--fill:10.4%"></i></td></tr>
+          </tbody>
+        </table>
+        <small>* Resolução de problemas teve 54 avaliações numéricas. Os demais atributos tiveram 58. As barras de correlação mostram os valores positivos de 0 a 1.</small>
+      </section>
+      <section class="case-role">
+        <h3>O que investigar a seguir</h3>
+        <p>Para o iFood, recomendamos investigar como os clientes avaliam o preço final e o suporte quando algo dá errado. Para o 99Food, o primeiro passo seria ampliar a amostra e ouvir quem deu notas baixas para entender o que motivou a avaliação.</p>
+      </section>
+      <section class="case-role">
+        <h3>Alcance da pesquisa</h3>
+        <p>Analisamos 58 respostas de uma amostra por conveniência concentrada em São Paulo, com 47 usuários do iFood e 11 do 99Food. A diferença no tamanho dos grupos limita a comparação. Os resultados descrevem os participantes e não representam o mercado brasileiro.</p>
+        <p>Projeto acadêmico de Daniel Farias, Gabriella Jorge, Giovanna Lima e Giulia Cavinato.</p>
+      </section>
+    </div>
+  </template>
+
   <template id="festup">
     <span data-category>Comunicação de evento · Setembro de 2025</span><span data-title>FEST’UP 2025</span>
     <span data-description>O FEST’UP São Paulo reuniu palestras e oficinas em 20 de setembro de 2025 na Belas Artes e na ESPM. O evento foi organizado pela APP Brasil, com colaboração da Agência Experimental Cápsula.</span>
