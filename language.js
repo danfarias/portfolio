@@ -419,6 +419,8 @@
     "Ícone de OneDrive": "OneDrive icon",
     "Ícone de Google Slides": "Google Slides icon",
     "Ícone de Google Sheets": "Google Sheets icon",
+    "Ícone de Google Trends": "Google Trends icon",
+    "Ícone de Meta Ads": "Meta Ads icon",
     "Ícone de RD Station": "RD Station icon",
     "Ícone de PowerPoint": "PowerPoint icon",
     "Ícone de Word": "Word icon",

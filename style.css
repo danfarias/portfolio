@@ -394,7 +394,7 @@ dialog.has-gallery{width:min(calc(100% - 2rem),55rem)}
 .tools-title{margin-bottom:.8rem}
 .credentials-grid>div:first-child{container-type:inline-size}
 @container (max-width:440px){
-  .tools-grid.office-tools,.tools-grid.workspace-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tools-grid.data-tools,.tools-grid.office-tools,.tools-grid.workspace-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 .tools-grid,.certificate-featured,.certificate-list{list-style:none;margin:0;padding:0}
 .tools-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.95rem .5rem}
