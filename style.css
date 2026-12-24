@@ -392,6 +392,10 @@ dialog.has-gallery{width:min(calc(100% - 2rem),55rem)}
 .credentials h2{font:400 clamp(2.55rem,5.8vw,5.15rem)/.94 var(--serif);letter-spacing:-.065em;margin-bottom:clamp(1.4rem,3vw,2.4rem)}
 .credentials-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4.6vw,4.5rem)}
 .tools-title{margin-bottom:.8rem}
+.credentials-grid>div:first-child{container-type:inline-size}
+@container (max-width:440px){
+  .tools-grid.workspace-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 .tools-grid,.certificate-featured,.certificate-list{list-style:none;margin:0;padding:0}
 .tools-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.95rem .5rem}
 .tool-tile{display:grid;grid-template-rows:auto 1fr;place-items:start center;align-content:start;gap:.45rem;min-width:0;text-align:center}

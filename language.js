@@ -416,6 +416,8 @@
     "Ícone de Premiere Pro": "Premiere Pro icon",
     "Ícone de Instagram Insights": "Instagram Insights icon",
     "Ícone de Excel": "Excel icon",
+    "Google Apresentações": "Google Slides",
+    "Ícone de Google Apresentações": "Google Slides icon",
     "Ícone de Google Sheets": "Google Sheets icon",
     "Ícone de RD Station": "RD Station icon",
     "Ícone de PowerPoint": "PowerPoint icon",
