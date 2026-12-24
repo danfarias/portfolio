@@ -27,7 +27,7 @@
     "Satisfação no delivery": "Food delivery satisfaction",
     "Março de 2026 – até o momento": "March 2026 – Present",
     "Agosto de 2025 – dezembro de 2025": "August 2025 – December 2025",
-    "Criei convites para doadores e voluntários na campanha de Dia das Crianças.": "I wrote Children’s Day invitations for donors and volunteers.",
+    "Desenvolvi uma campanha de comunicação para mobilizar voluntários e arrecadar recursos para o Dia das Crianças.": "I developed a communications campaign to recruit volunteers and raise funds for Pragma’s Children’s Day event.",
     "Liderei uma caça ao tesouro na Belas Artes. Quem encontrava um ingresso para o FEST’UP ganhava outro para levar um amigo.": "I led a campus treasure hunt at Belas Artes. Each student who found a FEST’UP ticket got a second one to bring a friend.",
     "Na Cápsula, concentrei boa parte do meu trabalho na divulgação do FEST’UP. Liderei o planejamento de uma caça ao tesouro no campus e conduzi a edição da manhã.": "Much of my work at Cápsula focused on promoting FEST’UP. I led the planning for a campus treasure hunt and ran the morning round.",
     "Ajudei a escrever as charadas e a adaptar as pistas dos Stories para as TVs da faculdade. No festival, dei apoio à palestrante do workshop de criação de conteúdo.": "I helped write the clues and adapt them from Instagram Stories for campus TV screens. At the festival, I assisted the speaker leading the content creation workshop.",

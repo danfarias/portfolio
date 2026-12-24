@@ -204,6 +204,7 @@ section[id],footer[id]{scroll-margin-top:1.5rem}
 .plus{border:1px solid var(--line);width:2.6rem;height:2.6rem;display:grid;place-items:center;flex:none;font-size:1.4rem;transition:color .2s,background .2s}
 .project-button:hover .plus{background:var(--ink);color:var(--light)}
 .project>p{color:var(--muted);margin-top:.65rem;max-width:35ch}
+.project-button[data-case="pragma"]+p{text-wrap:balance}
 
 .about-background{background:var(--mist);border-top:1px solid var(--line)}
 .about-background,.contact{position:relative;isolation:isolate;overflow:hidden}
@@ -814,7 +815,6 @@ html[lang="en"] .languages span[lang="pt-BR"]{color:var(--ink);background:var(--
 .survey-list li+li{margin-top:.6rem}
 .study-report{display:inline-block;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:600px){.gallery-grid.study-grid{grid-template-columns:1fr}}
-.project-button[data-case="pragma"]+p{max-width:28ch;text-wrap:balance}
 .more-project-list h3,.extra-project-description{text-wrap:balance}
 @media(min-width:661px){
   .more-project-list>article,.more-project-list>.delivery-preview{
